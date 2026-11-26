@@ -1,0 +1,30 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["HR Analytics Data","HR employee data","data csv Retrenchment","data csv promomtion","Table","decomp of age","DIM_EMPLOYEE","DIM_JOB","FACT_EMPLOYEE","FACT_PROMOTION","FACT_RETRENCHMENT","DIM_DATE"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'HR Analytics Data'
+ref table 'HR employee data'
+ref table 'data csv Retrenchment'
+ref table 'data csv promomtion'
+ref table 'all KPI''s'
+ref table Table
+ref table 'decomp of age'
+ref table DIM_EMPLOYEE
+ref table DIM_JOB
+ref table FACT_EMPLOYEE
+ref table FACT_PROMOTION
+ref table FACT_RETRENCHMENT
+ref table DIM_DATE
+
+ref cultureInfo fr-FR
+

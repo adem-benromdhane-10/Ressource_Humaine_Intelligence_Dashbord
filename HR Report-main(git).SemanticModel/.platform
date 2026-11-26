@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "HR Report-main(git)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ab50c5f2-98f3-4ee8-b160-b58949aa66a8"
+  }
+}

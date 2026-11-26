@@ -1,0 +1,54 @@
+relationship AutoDetected_b80c81be-f7c5-4820-8a44-cc4e2a289e4a
+	fromColumn: FACT_EMPLOYEE.JobKey
+	toColumn: DIM_JOB.JobKey
+
+relationship AutoDetected_cdcc0d43-f68b-46a8-9fb1-bb83060ca195
+	fromColumn: FACT_PROMOTION.JobKey
+	toColumn: DIM_JOB.JobKey
+
+relationship AutoDetected_3df4ff0a-350e-4f58-9d5e-03d1cc70293e
+	fromColumn: FACT_RETRENCHMENT.JobKey
+	toColumn: DIM_JOB.JobKey
+
+relationship b88e5f9c-c9f2-8d47-591d-b30dfb9083cb
+	fromColumn: FACT_EMPLOYEE.EmployeeNumber
+	toColumn: DIM_EMPLOYEE.EmployeeNumber
+
+relationship cef7bb86-2dc3-3bdb-fc3c-66a4854893ce
+	fromColumn: FACT_RETRENCHMENT.EmployeeNumber
+	toColumn: DIM_EMPLOYEE.EmployeeNumber
+
+relationship 8ed51d72-33be-35bb-485c-bcf533c55d97
+	fromColumn: FACT_PROMOTION.EmployeeNumber
+	toColumn: DIM_EMPLOYEE.EmployeeNumber
+
+relationship 60e84499-eaa4-5c37-6a6e-d4b2b9f2c6ec
+	fromColumn: FACT_EMPLOYEE.DateSnapshotFictive
+	toColumn: DIM_DATE.Date
+
+relationship 5bae1582-f363-e3dc-8c19-df5d6979a5d1
+	fromColumn: FACT_PROMOTION.DateSnapshotFictive
+	toColumn: DIM_DATE.Date
+
+relationship 7b8ef915-b7f8-70f3-4832-cc1c6cfcbfbe
+	fromColumn: FACT_RETRENCHMENT.DateSnapshotFictive
+	toColumn: DIM_DATE.Date
+
+relationship 6618981f-45b4-eb7d-a710-44c9b7078849
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'HR Analytics Data'.EmployeeNumber
+	toColumn: 'HR employee data'.EmployeeNumber
+
+relationship 2ea150d0-d25b-0567-8cb4-2865be666b10
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'data csv Retrenchment'.'Emplyee name'
+	toColumn: 'HR employee data'.'Emplyee name'
+
+relationship 53ff17ff-43f5-63a8-de9d-e731c4679510
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'data csv promomtion'.'Emplyee name'
+	toColumn: 'HR employee data'.'Emplyee name'
+

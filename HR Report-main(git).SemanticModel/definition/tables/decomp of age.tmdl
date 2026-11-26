@@ -1,0 +1,40 @@
+table 'decomp of age'
+	lineageTag: dd941834-3efe-4e3c-8877-1dadb118871e
+
+	column 'Colonne 1'
+		dataType: string
+		lineageTag: 710f77ea-abc5-46ba-9ec7-66b6875f6438
+		summarizeBy: none
+		sourceColumn: Colonne 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Min '
+		dataType: int64
+		formatString: 0
+		lineageTag: c3035224-f0e0-4a53-b087-b4ec14711d8b
+		summarizeBy: sum
+		sourceColumn: "Min "
+
+		annotation SummarizationSetBy = Automatic
+
+	column Max
+		dataType: int64
+		formatString: 0
+		lineageTag: d498b840-4d4b-4f98-b0c1-5abe21fa188a
+		summarizeBy: sum
+		sourceColumn: Max
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'decomp of age' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("JcjBDQAgCATBXu6rJEjwYi+E/tsQ9LPZTARUbGNinUpdzoBRvM1Y8W9OYZu38dt4wpaliswL", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Colonne 1" = _t, #"Min " = _t, Max = _t]),
+				    #"Type modifié" = Table.TransformColumnTypes(Source,{{"Colonne 1", type text}, {"Min ", Int64.Type}, {"Max", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

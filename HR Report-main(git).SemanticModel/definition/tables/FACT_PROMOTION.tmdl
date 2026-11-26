@@ -1,0 +1,109 @@
+table FACT_PROMOTION
+	lineageTag: f3898902-8804-454d-aa99-18244e2b1007
+
+	column EmployeeNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b1d5e81-2cc3-4d75-9810-fb2f172712d6
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobKey
+		dataType: string
+		lineageTag: 5e3dfa8e-f92d-4372-bdef-2a557660af6a
+		summarizeBy: none
+		sourceColumn: JobKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsSinceLastPromotion
+		dataType: int64
+		formatString: 0
+		lineageTag: 299b7cd8-1926-40b7-8309-11ee900bb2fd
+		summarizeBy: sum
+		sourceColumn: YearsSinceLastPromotion
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionEligible
+		dataType: int64
+		formatString: 0
+		lineageTag: cbf348c7-ef4e-4f25-9415-6dccfd861c84
+		summarizeBy: sum
+		sourceColumn: PromotionEligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateSnapshotFictive
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 34b5d4b2-0572-4c5c-adc1-555029c3256a
+		summarizeBy: none
+		sourceColumn: DateSnapshotFictive
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FACT_PROMOTION = m
+		mode: import
+		source =
+				let
+				    Source0 = #"HR Analytics Data",
+				
+				    Source = Table.TransformColumns(
+				        Source0,
+				        {
+				            {"JobRole", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+				            {"level ", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+				            {"Department", each if _ = null then null else Text.Trim(Text.From(_)), type text}
+				        }
+				    ),
+				
+				    JointurePoste = Table.NestedJoin(
+				        Source,
+				        {"JobRole", "level ", "Department"},
+				        #"DIM_JOB",
+				        {"JobRole", "JobLevel", "Department"},
+				        "Poste",
+				        JoinKind.LeftOuter
+				    ),
+				
+				    PosteDeveloppe = Table.ExpandTableColumn(
+				        JointurePoste,
+				        "Poste",
+				        {"JobKey"},
+				        {"JobKey"}
+				    ),
+				
+				    ColonnesConservees = Table.SelectColumns(
+				        PosteDeveloppe,
+				        {
+				            "EmployeeNumber",
+				            "JobKey",
+				            "YearsSinceLastPromotion"
+				        }
+				    ),
+				
+				    EligibiliteAjoutee = Table.AddColumn(
+				        ColonnesConservees,
+				        "PromotionEligible",
+				        each if [YearsSinceLastPromotion] >= 10 then 1 else 0,
+				        Int64.Type
+				    ),
+				
+				    DateFictiveAjoutee = Table.AddColumn(
+				        EligibiliteAjoutee,
+				        "DateSnapshotFictive",
+				        each #date(2026, 1, 1),
+				        type date
+				    )
+				in
+				    DateFictiveAjoutee
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,381 @@
+table 'HR Analytics Data'
+	lineageTag: 680005cc-a00b-4980-8472-9cd20b2052c4
+
+	measure 'on services' =
+			if(ISBLANK(CALCULATE([Total Employees],'HR Analytics Data'[lay-off] = "on services")),0,
+			CALCULATE([Total Employees],'HR Analytics Data'[lay-off] = "on services"))
+		formatString: 0
+		lineageTag: d28db736-0f67-44af-8cf4-aacbecee42cc
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 72e3dcd1-bad3-42d9-ba43-a540b4e3c6b2
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attrition
+		dataType: string
+		lineageTag: 4d701a69-860d-4296-871b-475f9f2da795
+		summarizeBy: none
+		sourceColumn: Attrition
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessTravel
+		dataType: string
+		lineageTag: 1c547385-da04-43d3-9188-2379ebd089cb
+		summarizeBy: none
+		sourceColumn: BusinessTravel
+
+		annotation SummarizationSetBy = Automatic
+
+	column DailyRate
+		dataType: int64
+		formatString: 0
+		lineageTag: ddc021b0-9f09-480f-aafb-c22a8806e1e5
+		summarizeBy: sum
+		sourceColumn: DailyRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 97f5747b-4b52-4eea-bb01-e9bec701d12e
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistanceFromHome
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ef96212-4ac6-4deb-b254-1e955bc64323
+		summarizeBy: sum
+		sourceColumn: DistanceFromHome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Education
+		dataType: int64
+		formatString: 0
+		lineageTag: 47971ab6-196f-4938-bf2d-da740f3dbd9e
+		summarizeBy: sum
+		sourceColumn: Education
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationField
+		dataType: string
+		lineageTag: 2d65d364-9078-44c8-8a5f-73ca583cb75e
+		summarizeBy: none
+		sourceColumn: EducationField
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bc9dc7c-0582-4d8d-864a-817b31ac8390
+		summarizeBy: sum
+		sourceColumn: EmployeeCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 87ca7f8e-ad46-4d35-a1f8-236ccf3c5fd7
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnvironmentSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 5938c1ae-0525-4d44-afb1-ea1be4633af5
+		summarizeBy: sum
+		sourceColumn: EnvironmentSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 9dfaf96a-771a-4680-86f2-49b7169b2af9
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column HourlyRate
+		dataType: int64
+		formatString: 0
+		lineageTag: af6da63f-447f-4d26-aed0-6b1f5512c303
+		summarizeBy: sum
+		sourceColumn: HourlyRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobInvolvement
+		dataType: int64
+		formatString: 0
+		lineageTag: 297c8847-6ee6-45a6-b8b0-23c910d2da60
+		summarizeBy: sum
+		sourceColumn: JobInvolvement
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: a524fa13-7333-4b33-8f71-b36b32bfba81
+		summarizeBy: sum
+		sourceColumn: JobLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobRole
+		dataType: string
+		lineageTag: 8af14874-1e56-4912-b384-5de9c6637987
+		summarizeBy: none
+		sourceColumn: JobRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a2b5cf3-5ce3-45bf-8774-187feb75bd98
+		summarizeBy: sum
+		sourceColumn: JobSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: 6bb89731-2e1d-44ad-8016-737d518ec7a4
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyIncome
+		dataType: int64
+		formatString: 0
+		lineageTag: 15bdba89-077c-424d-b473-fc44969ada04
+		summarizeBy: sum
+		sourceColumn: MonthlyIncome
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyRate
+		dataType: int64
+		formatString: 0
+		lineageTag: f8207127-7c1b-4408-bfac-5314ba64626c
+		summarizeBy: sum
+		sourceColumn: MonthlyRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumCompaniesWorked
+		dataType: int64
+		formatString: 0
+		lineageTag: e022acf7-cf8f-4ebe-8470-b949fa38618b
+		summarizeBy: sum
+		sourceColumn: NumCompaniesWorked
+
+		annotation SummarizationSetBy = Automatic
+
+	column Over18
+		dataType: string
+		lineageTag: 98d70eaf-735c-466e-b48f-f88ff6a497d0
+		summarizeBy: none
+		sourceColumn: Over18
+
+		annotation SummarizationSetBy = Automatic
+
+	column OverTime
+		dataType: string
+		lineageTag: 1e4b3879-e9d7-4ec8-bebe-b58584001eaf
+		summarizeBy: none
+		sourceColumn: OverTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column PercentSalaryHike
+		dataType: int64
+		formatString: 0
+		lineageTag: 25a49748-a57a-44da-ae91-86dd7a2c1ce4
+		summarizeBy: sum
+		sourceColumn: PercentSalaryHike
+
+		annotation SummarizationSetBy = Automatic
+
+	column PerformanceRating
+		dataType: int64
+		formatString: 0
+		lineageTag: f0160c64-d00a-4256-bb22-8d12566cb65f
+		summarizeBy: sum
+		sourceColumn: PerformanceRating
+
+		annotation SummarizationSetBy = Automatic
+
+	column RelationshipSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 8971c53e-5052-4119-a901-412cbd56a155
+		summarizeBy: sum
+		sourceColumn: RelationshipSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardHours
+		dataType: int64
+		formatString: 0
+		lineageTag: 355a63fe-d428-43ce-b895-4dd017fc2de8
+		summarizeBy: sum
+		sourceColumn: StandardHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockOptionLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 87e456ba-0180-4fff-b7d8-1bdfeabf0268
+		summarizeBy: sum
+		sourceColumn: StockOptionLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalWorkingYears
+		dataType: int64
+		formatString: 0
+		lineageTag: 22ecf3df-a3c2-4e46-b712-bbd332c21bd7
+		summarizeBy: sum
+		sourceColumn: TotalWorkingYears
+
+		annotation SummarizationSetBy = Automatic
+
+	column TrainingTimesLastYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 39e261fe-e960-4bb9-b14e-ffb57e66cb01
+		summarizeBy: sum
+		sourceColumn: TrainingTimesLastYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkLifeBalance
+		dataType: int64
+		formatString: 0
+		lineageTag: 432ad091-2312-4ab7-855b-5988f07b97f8
+		summarizeBy: sum
+		sourceColumn: WorkLifeBalance
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsAtCompany
+		dataType: int64
+		formatString: 0
+		lineageTag: e4a194e2-c86b-400b-8955-f02e5f765442
+		summarizeBy: sum
+		sourceColumn: YearsAtCompany
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsInCurrentRole
+		dataType: int64
+		formatString: 0
+		lineageTag: b0fbec5f-4357-4a21-a12c-5f9efb116a07
+		summarizeBy: sum
+		sourceColumn: YearsInCurrentRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsSinceLastPromotion
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cdfe523-1fc6-43a1-95e6-baa7b7c283b0
+		summarizeBy: sum
+		sourceColumn: YearsSinceLastPromotion
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsWithCurrManager
+		dataType: int64
+		formatString: 0
+		lineageTag: 02233320-9d35-42fa-80f8-1255fe76d517
+		summarizeBy: sum
+		sourceColumn: YearsWithCurrManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column service
+		dataType: string
+		lineageTag: 5831f0a6-516f-4642-ab46-0c2bea7cdc23
+		summarizeBy: none
+		sourceColumn: service
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'level '
+		dataType: string
+		lineageTag: 358ccb21-20eb-4502-b7ce-4ba69b0943f4
+		summarizeBy: none
+		sourceColumn: "level "
+
+		annotation SummarizationSetBy = Automatic
+
+	column lay-off
+		dataType: string
+		lineageTag: 84b01bb8-f4c4-44e9-9b86-41223f22d81a
+		summarizeBy: none
+		sourceColumn: lay-off
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'tranche d''age '
+		dataType: string
+		lineageTag: 7ced9cd3-2a5a-4ba9-b8d7-01362c4f9e14
+		summarizeBy: none
+		sourceColumn: "tranche d'age "
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'HR Analytics Data' = m
+		mode: import
+		source = ```
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Asus\Desktop\EDUCATIOIN\Projet's\Data Analytics\ressource humaine_Dalila\HR Analytics Data.csv"),[Delimiter=";", Columns=1, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Type modifié" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Fractionner la colonne par délimiteur" = Table.SplitColumn(#"Type modifié", "Column1", Splitter.SplitTextByDelimiter("#(tab)", QuoteStyle.Csv), {"Column1.1", "Column1.2", "Column1.3", "Column1.4", "Column1.5", "Column1.6", "Column1.7", "Column1.8", "Column1.9", "Column1.10", "Column1.11", "Column1.12", "Column1.13", "Column1.14", "Column1.15", "Column1.16", "Column1.17", "Column1.18", "Column1.19", "Column1.20", "Column1.21", "Column1.22", "Column1.23", "Column1.24", "Column1.25", "Column1.26", "Column1.27", "Column1.28", "Column1.29", "Column1.30", "Column1.31", "Column1.32", "Column1.33", "Column1.34", "Column1.35"}),
+				    #"Type modifié1" = Table.TransformColumnTypes(#"Fractionner la colonne par délimiteur",{{"Column1.1", type text}, {"Column1.2", type text}, {"Column1.3", type text}, {"Column1.4", type text}, {"Column1.5", type text}, {"Column1.6", type text}, {"Column1.7", type text}, {"Column1.8", type text}, {"Column1.9", type text}, {"Column1.10", type text}, {"Column1.11", type text}, {"Column1.12", type text}, {"Column1.13", type text}, {"Column1.14", type text}, {"Column1.15", type text}, {"Column1.16", type text}, {"Column1.17", type text}, {"Column1.18", type text}, {"Column1.19", type text}, {"Column1.20", type text}, {"Column1.21", type text}, {"Column1.22", type text}, {"Column1.23", type text}, {"Column1.24", type text}, {"Column1.25", type text}, {"Column1.26", type text}, {"Column1.27", type text}, {"Column1.28", type text}, {"Column1.29", type text}, {"Column1.30", type text}, {"Column1.31", type text}, {"Column1.32", type text}, {"Column1.33", type text}, {"Column1.34", type text}, {"Column1.35", type text}}),
+				    #"En-têtes promus" = Table.PromoteHeaders(#"Type modifié1", [PromoteAllScalars=true]),
+				    #"Type modifié2" = Table.TransformColumnTypes(#"En-têtes promus",{{"Age", Int64.Type}, {"Attrition", type text}, {"BusinessTravel", type text}, {"DailyRate", Int64.Type}, {"Department", type text}, {"DistanceFromHome", Int64.Type}, {"Education", Int64.Type}, {"EducationField", type text}, {"EmployeeCount", Int64.Type}, {"EmployeeNumber", Int64.Type}, {"EnvironmentSatisfaction", Int64.Type}, {"Gender", type text}, {"HourlyRate", Int64.Type}, {"JobInvolvement", Int64.Type}, {"JobLevel", Int64.Type}, {"JobRole", type text}, {"JobSatisfaction", Int64.Type}, {"MaritalStatus", type text}, {"MonthlyIncome", Int64.Type}, {"MonthlyRate", Int64.Type}, {"NumCompaniesWorked", Int64.Type}, {"Over18", type text}, {"OverTime", type text}, {"PercentSalaryHike", Int64.Type}, {"PerformanceRating", Int64.Type}, {"RelationshipSatisfaction", Int64.Type}, {"StandardHours", Int64.Type}, {"StockOptionLevel", Int64.Type}, {"TotalWorkingYears", Int64.Type}, {"TrainingTimesLastYear", Int64.Type}, {"WorkLifeBalance", Int64.Type}, {"YearsAtCompany", Int64.Type}, {"YearsInCurrentRole", Int64.Type}, {"YearsSinceLastPromotion", Int64.Type}, {"YearsWithCurrManager", Int64.Type}}),
+				    #"Personnalisée ajoutée" = Table.AddColumn(#"Type modifié2", "distance decomp", each ([DistanceFromHome] <= 5 = "Very Closs" 
+				[DistanceFromHome] <= 10 & [DistanceFromHome] > 5 = "Closs"
+				[DistanceFromHome] <= 15 &[DistanceFromHome] > 10 = "Far"
+				[DistanceFromHome] <=30 &[DistanceFromHome] >15 ="Very Far")),
+				    #"Colonnes supprimées" = Table.RemoveColumns(#"Personnalisée ajoutée",{"distance decomp"}),
+				    #"Duplication de la colonne" = Table.DuplicateColumn(#"Colonnes supprimées", "TotalWorkingYears", "TotalWorkingYears - Copier"),
+				    #"Diviser la colonne selon les transitions de caractères" = Table.SplitColumn(Table.TransformColumnTypes(#"Duplication de la colonne", {{"TotalWorkingYears - Copier", type text}}, "fr-FR"), "TotalWorkingYears - Copier", Splitter.SplitTextByCharacterTransition((c) => not List.Contains({"0".."9"}, c), {"0".."9"}), {"TotalWorkingYears - Copier.1", "TotalWorkingYears - Copier.2"}),
+				    #"Colonnes supprimées1" = Table.RemoveColumns(#"Diviser la colonne selon les transitions de caractères",{"TotalWorkingYears - Copier.2", "TotalWorkingYears - Copier.1"}),
+				    #"Colonne fusionnée insérée" = Table.AddColumn(#"Colonnes supprimées1", "service", each Text.Combine({Text.From([YearsAtCompany], "fr-FR"), " Years"}), type text),
+				    #"Colonne fusionnée insérée1" = Table.AddColumn(#"Colonne fusionnée insérée", "level ", each Text.Combine({"level ", Text.From([JobLevel], "fr-FR")}), type text),
+				    #"Colonne conditionnelle ajoutée" = Table.AddColumn(#"Colonne fusionnée insérée1", "lay-off", each if [YearsAtCompany] >= 18 then "on services" else "lay_off"),
+				    #"Personnalisée ajoutée1" = Table.AddColumn(#"Colonne conditionnelle ajoutée", "decomp of age ", each [Age] <= 25 = "[18-25]" &
+				[Age] >25 & [Age]<= 45 = "[26-45]"&
+				[Age] > 45 & [Age] <= 65 = "[46-65]"),
+				    #"Colonnes supprimées2" = Table.RemoveColumns(#"Personnalisée ajoutée1",{"decomp of age "}),
+				    #"Colonne conditionnelle ajoutée1" = Table.AddColumn(#"Colonnes supprimées2", "tranche d'age ", each if [Age] < 26 then "18-25" else if [Age] >= 26 then "26-45" else if [Age] < 46 then "46-65" else null)
+				in
+				    #"Colonne conditionnelle ajoutée1"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "HR Report-main(git)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d74a2ab1-5bfa-4567-a82f-7c382e042a44"
+  }
+}

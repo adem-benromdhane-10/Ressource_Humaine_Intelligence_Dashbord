@@ -1,0 +1,145 @@
+table FACT_RETRENCHMENT
+	lineageTag: b70b022e-e437-43a1-83c3-54015b6ebca1
+
+	column EmployeeNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 5aeb5baf-8c74-438e-827f-5f0c1a6d7c88
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobKey
+		dataType: string
+		lineageTag: bf1a7e1b-536d-43b8-9d2b-690df1e08418
+		summarizeBy: none
+		sourceColumn: JobKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attrition
+		dataType: string
+		lineageTag: 780c091a-48b3-4977-8938-7a217c5d1f85
+		summarizeBy: none
+		sourceColumn: Attrition
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Will be retrenched'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f6aa4ea-1088-4388-b353-cc1c5877e1c3
+		summarizeBy: sum
+		sourceColumn: Will be retrenched
+
+		annotation SummarizationSetBy = Automatic
+
+	column retrenched
+		dataType: string
+		lineageTag: 836b836a-0f86-4e94-8321-d42f0d87b7c4
+		summarizeBy: none
+		sourceColumn: retrenched
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateSnapshotFictive
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 17455085-0f8c-4da0-8321-4ae2616d828c
+		summarizeBy: none
+		sourceColumn: DateSnapshotFictive
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FACT_RETRENCHMENT = m
+		mode: import
+		source =
+				let
+				    Source0 = #"HR Analytics Data",
+				
+				    Source = Table.TransformColumns(
+				        Source0,
+				        {
+				            {"JobRole", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+				            {"level ", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+				            {"Department", each if _ = null then null else Text.Trim(Text.From(_)), type text}
+				        }
+				    ),
+				
+				    JointureEmploye = Table.NestedJoin(
+				        Source,
+				        {"EmployeeNumber"},
+				        #"HR employee data",
+				        {"EmployeeNumber"},
+				        "Employe",
+				        JoinKind.LeftOuter
+				    ),
+				
+				    NomEmployeDeveloppe = Table.ExpandTableColumn(
+				        JointureEmploye,
+				        "Employe",
+				        {"Emplyee name"},
+				        {"Emplyee name"}
+				    ),
+				
+				    JointureRetrenchment = Table.NestedJoin(
+				        NomEmployeDeveloppe,
+				        {"Emplyee name"},
+				        #"data csv Retrenchment",
+				        {"Emplyee name"},
+				        "Retrenchment",
+				        JoinKind.LeftOuter
+				    ),
+				
+				    IndicateursDeveloppes = Table.ExpandTableColumn(
+				        JointureRetrenchment,
+				        "Retrenchment",
+				        {"Will be retrenched", "retrenched"},
+				        {"Will be retrenched", "retrenched"}
+				    ),
+				
+				    JointurePoste = Table.NestedJoin(
+				        IndicateursDeveloppes,
+				        {"JobRole", "level ", "Department"},
+				        #"DIM_JOB",
+				        {"JobRole", "JobLevel", "Department"},
+				        "Poste",
+				        JoinKind.LeftOuter
+				    ),
+				
+				    PosteDeveloppe = Table.ExpandTableColumn(
+				        JointurePoste,
+				        "Poste",
+				        {"JobKey"},
+				        {"JobKey"}
+				    ),
+				
+				    ColonnesConservees = Table.SelectColumns(
+				        PosteDeveloppe,
+				        {
+				            "EmployeeNumber",
+				            "JobKey",
+				            "Attrition",
+				            "Will be retrenched",
+				            "retrenched"
+				        }
+				    ),
+				
+				    DateFictiveAjoutee = Table.AddColumn(
+				        ColonnesConservees,
+				        "DateSnapshotFictive",
+				        each #date(2026, 1, 1),
+				        type date
+				    )
+				in
+				    DateFictiveAjoutee
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

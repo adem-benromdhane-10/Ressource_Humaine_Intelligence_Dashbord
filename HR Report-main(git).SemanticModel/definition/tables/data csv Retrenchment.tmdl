@@ -1,0 +1,51 @@
+table 'data csv Retrenchment'
+	lineageTag: a5345010-7238-45c5-9c01-eee9b9f723b8
+
+	measure '% retreachment' = DIVIDE(COUNT('data csv Retrenchment'[retrenched]),[Total Employees],0)
+		lineageTag: c1cdeffe-a984-41f6-a2d0-da1524f0f7c2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Emplyee name'
+		dataType: string
+		lineageTag: 4190d7a1-4974-4d69-9912-920178e34c3e
+		summarizeBy: none
+		sourceColumn: Emplyee name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Will be retrenched'
+		dataType: int64
+		formatString: 0
+		lineageTag: 176369a1-a031-4160-aa4d-08d5df7fb9a3
+		summarizeBy: sum
+		sourceColumn: Will be retrenched
+
+		annotation SummarizationSetBy = Automatic
+
+	column retrenched
+		dataType: string
+		isHidden
+		lineageTag: da926bfb-4750-4a61-8e47-fa94cba81d3b
+		summarizeBy: none
+		sourceColumn: retrenched
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'data csv Retrenchment' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Asus\Desktop\EDUCATIOIN\Projet's\Data Analytics\ressource humaine_Dalila\data.csv Retrenchment.csv"),[Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Emplyee name", type text}, {"Will be retrenched", Int64.Type}}),
+				    #"Colonne conditionnelle ajoutée" = Table.AddColumn(#"Type modifié", "retrenched", each if [Will be retrenched] = 0 then "non" else if [Will be retrenched] = 1 then "retrenched" else null, type text)
+				in
+				    #"Colonne conditionnelle ajoutée"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

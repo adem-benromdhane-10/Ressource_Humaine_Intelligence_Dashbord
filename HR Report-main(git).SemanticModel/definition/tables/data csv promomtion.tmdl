@@ -1,0 +1,34 @@
+table 'data csv promomtion'
+	lineageTag: 8af91e56-418e-4170-8771-13278f1943fd
+
+	column 'Emplyee name'
+		dataType: string
+		lineageTag: 507a95b8-2183-4830-8e21-e793fd3f9122
+		summarizeBy: none
+		sourceColumn: Emplyee name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due for promotion'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ae18926-4696-4d6b-8122-e3bbcb31b99a
+		summarizeBy: sum
+		sourceColumn: Due for promotion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'data csv promomtion' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Asus\Desktop\EDUCATIOIN\Projet's\Data Analytics\ressource humaine_Dalila\data.csv promomtion.csv"),[Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Emplyee name", type text}, {"Due for promotion", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,283 @@
+table FACT_EMPLOYEE
+	lineageTag: 1825f32f-4b58-41df-a9c7-dee9aa4513c1
+
+	column EmployeeNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: f9ae081c-aa05-444d-ac74-68b34a98d603
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobKey
+		dataType: string
+		lineageTag: caa5e519-1104-4a97-9e8b-3b2003be7445
+		summarizeBy: none
+		sourceColumn: JobKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyIncome
+		dataType: int64
+		formatString: 0
+		lineageTag: 703d219f-f30c-4a95-ab80-e43e7f049d83
+		summarizeBy: sum
+		sourceColumn: MonthlyIncome
+
+		annotation SummarizationSetBy = Automatic
+
+	column DailyRate
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a77b108-c004-4ddb-ab66-78d8d19e591f
+		summarizeBy: sum
+		sourceColumn: DailyRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column HourlyRate
+		dataType: int64
+		formatString: 0
+		lineageTag: 20b3bb9d-3f36-4d82-937e-181c5fc80810
+		summarizeBy: sum
+		sourceColumn: HourlyRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyRate
+		dataType: int64
+		formatString: 0
+		lineageTag: dd025e1a-9eea-40ea-bd56-487c04452fb8
+		summarizeBy: sum
+		sourceColumn: MonthlyRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistanceFromHome
+		dataType: int64
+		formatString: 0
+		lineageTag: b288d217-5b73-4dac-8719-36e9c57be0b1
+		summarizeBy: sum
+		sourceColumn: DistanceFromHome
+
+		annotation SummarizationSetBy = Automatic
+
+	column PercentSalaryHike
+		dataType: int64
+		formatString: 0
+		lineageTag: 84e3aba0-d685-492a-aded-7c38318e649e
+		summarizeBy: sum
+		sourceColumn: PercentSalaryHike
+
+		annotation SummarizationSetBy = Automatic
+
+	column PerformanceRating
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e0ba352-78c2-41a2-803f-506eb4426918
+		summarizeBy: sum
+		sourceColumn: PerformanceRating
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnvironmentSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: ca2b5b25-b2b8-49b2-b44a-ea1211348591
+		summarizeBy: sum
+		sourceColumn: EnvironmentSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobInvolvement
+		dataType: int64
+		formatString: 0
+		lineageTag: d64c411a-41c5-4a51-bec0-08a21921aed6
+		summarizeBy: sum
+		sourceColumn: JobInvolvement
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: bd639433-5c31-492c-afbc-ac7c9f8f8db1
+		summarizeBy: sum
+		sourceColumn: JobSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column RelationshipSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 727007b8-3048-437d-acc4-2e2c09483f66
+		summarizeBy: sum
+		sourceColumn: RelationshipSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockOptionLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b3b2595-f737-4277-9023-08761b333076
+		summarizeBy: sum
+		sourceColumn: StockOptionLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalWorkingYears
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ba94a7e-0a5f-4d1f-a836-d4cc0cf1e3cb
+		summarizeBy: sum
+		sourceColumn: TotalWorkingYears
+
+		annotation SummarizationSetBy = Automatic
+
+	column TrainingTimesLastYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 93316c8e-c18f-47d5-9ec5-b08504deae64
+		summarizeBy: sum
+		sourceColumn: TrainingTimesLastYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkLifeBalance
+		dataType: int64
+		formatString: 0
+		lineageTag: 0027214e-b9f3-42c7-a9a9-56be19461620
+		summarizeBy: sum
+		sourceColumn: WorkLifeBalance
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsAtCompany
+		dataType: int64
+		formatString: 0
+		lineageTag: 0906e226-c4d4-4b4f-9feb-7455ea965458
+		summarizeBy: sum
+		sourceColumn: YearsAtCompany
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsInCurrentRole
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cde792f-2217-4da5-ba60-595129cfb777
+		summarizeBy: sum
+		sourceColumn: YearsInCurrentRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsSinceLastPromotion
+		dataType: int64
+		formatString: 0
+		lineageTag: b3b96817-39f6-458a-abc7-4e6464d948c2
+		summarizeBy: sum
+		sourceColumn: YearsSinceLastPromotion
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsWithCurrManager
+		dataType: int64
+		formatString: 0
+		lineageTag: bd6df999-300c-4657-9ee7-92ba7682ab3e
+		summarizeBy: sum
+		sourceColumn: YearsWithCurrManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumCompaniesWorked
+		dataType: int64
+		formatString: 0
+		lineageTag: 18249246-0f00-47c0-8748-97763f2bd3e5
+		summarizeBy: sum
+		sourceColumn: NumCompaniesWorked
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 4076d302-6429-4f44-84cc-2e3e024f276e
+		summarizeBy: sum
+		sourceColumn: EmployeeCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardHours
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a6932f2-6470-4aaf-8a41-b837877c2170
+		summarizeBy: sum
+		sourceColumn: StandardHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateSnapshotFictive
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bfe4340f-f6f8-4547-9aaf-2c74ca55aa7b
+		summarizeBy: none
+		sourceColumn: DateSnapshotFictive
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FACT_EMPLOYEE = m
+		mode: import
+		source =
+				let
+				    Source0 = #"HR Analytics Data",
+				    Source = Table.TransformColumns(
+				        Source0,
+				        {
+				            {"JobRole", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+				            {"level ", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+				            {"Department", each if _ = null then null else Text.Trim(Text.From(_)), type text}
+				        }
+				    ),
+				    JointurePoste = Table.NestedJoin(
+				        Source,
+				        {"JobRole", "level ", "Department"},
+				        #"DIM_JOB",
+				        {"JobRole", "JobLevel", "Department"},
+				        "Poste",
+				        JoinKind.LeftOuter
+				    ),
+				    PosteDeveloppe = Table.ExpandTableColumn(
+				        JointurePoste,
+				        "Poste",
+				        {"JobKey"},
+				        {"JobKey"}
+				    ),
+				    ColonnesConservees = Table.SelectColumns(
+				        PosteDeveloppe,
+				        {
+				            "EmployeeNumber", "JobKey", "MonthlyIncome",
+				            "DailyRate", "HourlyRate", "MonthlyRate",
+				            "DistanceFromHome", "PercentSalaryHike", "PerformanceRating",
+				            "EnvironmentSatisfaction", "JobInvolvement", "JobSatisfaction",
+				            "RelationshipSatisfaction", "StockOptionLevel", "TotalWorkingYears",
+				            "TrainingTimesLastYear", "WorkLifeBalance", "YearsAtCompany",
+				            "YearsInCurrentRole", "YearsSinceLastPromotion",
+				            "YearsWithCurrManager", "NumCompaniesWorked",
+				            "EmployeeCount", "StandardHours"
+				        }
+				    ),
+				    DateFictiveAjoutee = Table.AddColumn(
+				        ColonnesConservees,
+				        "DateSnapshotFictive",
+				        each #date(2026, 1, 1),
+				        type date
+				    )
+				in
+				    DateFictiveAjoutee
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

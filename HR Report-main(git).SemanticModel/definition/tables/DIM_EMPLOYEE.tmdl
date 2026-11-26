@@ -1,0 +1,121 @@
+table DIM_EMPLOYEE
+	lineageTag: 7e427683-616b-4e8a-b30d-b77e4329c1eb
+
+	column EmployeeNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 654e9213-764b-4674-b438-f5fe4c744048
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeName
+		dataType: string
+		lineageTag: 4f1b74f6-814a-48b6-bfb3-067b028f4485
+		summarizeBy: none
+		sourceColumn: EmployeeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 40b2da78-d013-469d-92fe-d8eef2f57300
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 08ab9aa7-304b-4629-8a8d-f32a62fe34e1
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeGroup
+		dataType: string
+		lineageTag: 9a01dd78-3e6e-4436-b718-f3b708350fa7
+		summarizeBy: none
+		sourceColumn: AgeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationField
+		dataType: string
+		lineageTag: 3d5a0d9d-c87f-44cf-874b-f74695f5741d
+		summarizeBy: none
+		sourceColumn: EducationField
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: f6b45832-e995-4e98-aa39-74fb565c628a
+		summarizeBy: sum
+		sourceColumn: EducationLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service
+		dataType: string
+		lineageTag: 5b1ec640-10a9-4706-9feb-4a7b34051765
+		summarizeBy: none
+		sourceColumn: Service
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_EMPLOYEE = m
+		mode: import
+		source =
+				let
+				    Source = #"HR Analytics Data",
+				    JointureNom = Table.NestedJoin(
+				        Source,
+				        {"EmployeeNumber"},
+				        #"HR employee data",
+				        {"EmployeeNumber"},
+				        "Employee",
+				        JoinKind.LeftOuter
+				    ),
+				    NomDeveloppe = Table.ExpandTableColumn(
+				        JointureNom,
+				        "Employee",
+				        {"Emplyee name"},
+				        {"EmployeeName"}
+				    ),
+				    ColonnesConservees = Table.SelectColumns(
+				        NomDeveloppe,
+				        {
+				            "EmployeeNumber",
+				            "EmployeeName",
+				            "Gender",
+				            "Age",
+				            "tranche d'age ",
+				            "EducationField",
+				            "Education",
+				            "service"
+				        }
+				    ),
+				    ColonnesRenommees = Table.RenameColumns(
+				        ColonnesConservees,
+				        {
+				            {"tranche d'age ", "AgeGroup"},
+				            {"Education", "EducationLevel"},
+				            {"service", "Service"}
+				        }
+				    ),
+				    UnEmployeParLigne = Table.Distinct(
+				        ColonnesRenommees,
+				        {"EmployeeNumber"}
+				    )
+				in
+				    UnEmployeParLigne
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU05",
+      "reportVersionAtImport": {
+        "visual": "2.9.0",
+        "report": "3.3.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Accessible_City_park5269336588376097.json",
+      "reportVersionAtImport": {
+        "visual": "2.9.0",
+        "report": "3.3.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU05",
+          "path": "BaseThemes/CY26SU05.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Accessible_City_park5269336588376097.json",
+          "path": "Accessible_City_park5269336588376097.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "businessman8380616362539259.png",
+          "path": "businessman8380616362539259.png",
+          "type": "Image"
+        },
+        {
+          "name": "male-user39920264257095783.png",
+          "path": "male-user39920264257095783.png",
+          "type": "Image"
+        },
+        {
+          "name": "promotion5353558615284193.png",
+          "path": "promotion5353558615284193.png",
+          "type": "Image"
+        },
+        {
+          "name": "retrenchment37018401833298475.png",
+          "path": "retrenchment37018401833298475.png",
+          "type": "Image"
+        },
+        {
+          "name": "teamwork7377550221144482.png",
+          "path": "teamwork7377550221144482.png",
+          "type": "Image"
+        },
+        {
+          "name": "woman-avatar12189073869307698.png",
+          "path": "woman-avatar12189073869307698.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true,
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  }
+}

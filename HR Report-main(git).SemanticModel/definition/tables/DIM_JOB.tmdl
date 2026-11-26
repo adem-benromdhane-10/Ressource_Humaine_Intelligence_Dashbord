@@ -1,0 +1,77 @@
+table DIM_JOB
+	lineageTag: 80100ef7-f8ea-47e7-accd-0d40e6338765
+
+	column JobKey
+		dataType: string
+		lineageTag: 72648002-8e0e-4e0e-a742-07ca2d86bb57
+		summarizeBy: none
+		sourceColumn: JobKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobRole
+		dataType: string
+		lineageTag: 8678f192-e0ab-49e8-8508-ee2771b0d66c
+		summarizeBy: none
+		sourceColumn: JobRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobLevel
+		dataType: string
+		lineageTag: 72631b68-a1ac-4754-bba6-d8f8b135f03c
+		summarizeBy: none
+		sourceColumn: JobLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 3ae14cf2-6e58-426f-ac42-2e4cac304aa2
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_JOB = m
+		mode: import
+		source =
+				let
+				    Source = #"HR Analytics Data",
+				    ColonnesPoste = Table.SelectColumns(
+				        Source,
+				        {"JobRole", "level ", "Department"}
+				    ),
+				    ValeursNettoyees = Table.TransformColumns(
+				        ColonnesPoste,
+				        {
+				            {"JobRole", each Text.Trim(_), type text},
+				            {"level ", each Text.Trim(_), type text},
+				            {"Department", each Text.Trim(_), type text}
+				        }
+				    ),
+				    CombinaisonsDistinctes = Table.Distinct(
+				        ValeursNettoyees,
+				        {"JobRole", "level ", "Department"}
+				    ),
+				    NiveauRenomme = Table.RenameColumns(
+				        CombinaisonsDistinctes,
+				        {{"level ", "JobLevel"}}
+				    ),
+				    ClePosteAjoutee = Table.AddColumn(
+				        NiveauRenomme,
+				        "JobKey",
+				        each [JobRole] & "|" & [JobLevel] & "|" & [Department],
+				        type text
+				    ),
+				    ColonnesOrdonnees = Table.ReorderColumns(
+				        ClePosteAjoutee,
+				        {"JobKey", "JobRole", "JobLevel", "Department"}
+				    )
+				in
+				    ColonnesOrdonnees
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
