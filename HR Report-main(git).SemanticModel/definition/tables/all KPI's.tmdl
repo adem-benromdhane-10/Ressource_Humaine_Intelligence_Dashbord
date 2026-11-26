@@ -14,11 +14,11 @@ table 'all KPI''s'
 		lineageTag: a3fa3c86-312a-40d0-93dd-8430221c2c9e
 
 	measure '% Male' = DIVIDE([Male], [Total Employees], 0)
-		formatString: 0\ %;-0\ %;0\ %
+		formatString: 0%;-0%;0%
 		lineageTag: e0847b05-4c49-4307-8132-82d63ae06870
 
 	measure '% Female' = DIVIDE([Female], [Total Employees], 0)
-		formatString: 0\ %;-0\ %;0\ %
+		formatString: 0%;-0%;0%
 		lineageTag: f3d1cda7-008b-4131-8016-078f72e966e4
 
 	measure 'on service' =
@@ -30,7 +30,7 @@ table 'all KPI''s'
 		lineageTag: c54c8425-55b3-45ec-94c0-1c9ff1927a3e
 
 	measure '% on service' = DIVIDE([on service], [Total Employees], 0)
-		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 4c6e67d4-63f9-47cc-b0c6-fa10f3e0c286
 
 	measure %retrenchement =
@@ -40,7 +40,7 @@ table 'all KPI''s'
 			    [Total Employees],
 			    0
 			)
-		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 577b8c37-a71a-47ff-9367-2c5c60d81282
 
 	measure 'Due to promotion' =
@@ -62,13 +62,13 @@ table 'all KPI''s'
 		lineageTag: 099874a7-6648-4845-a9c1-8300fc68f60a
 
 	measure '%Due to promotion' = DIVIDE([Due to promotion], [Total Employees], 0)
-		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 85b0560e-458d-4bd3-9950-890a8a2cc7f6
 
 	measure '% Not due to promotion' =
 			
 			DIVIDE([Not due to promotion], [Total Employees], 0)
-		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 18f3cd96-039f-4cca-a89f-44c0337bc2b0
 
 	measure 'off services' =
