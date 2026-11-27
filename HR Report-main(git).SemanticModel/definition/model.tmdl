@@ -28,3 +28,5 @@ ref table DIM_DATE
 
 ref cultureInfo fr-FR
 
+expression pDataFolderPath = "C:\Users\Asus\Desktop\EDUCATIOIN\Projet's\Data Analytics\ressource humaine_Dalila\DATA" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
