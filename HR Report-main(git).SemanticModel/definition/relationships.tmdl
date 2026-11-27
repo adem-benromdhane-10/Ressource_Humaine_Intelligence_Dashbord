@@ -23,15 +23,11 @@ relationship 8ed51d72-33be-35bb-485c-bcf533c55d97
 	toColumn: DIM_EMPLOYEE.EmployeeNumber
 
 relationship 60e84499-eaa4-5c37-6a6e-d4b2b9f2c6ec
-	fromColumn: FACT_EMPLOYEE.DateSnapshotFictive
+	fromColumn: FACT_EMPLOYEE.DateEmbaucheEstimee
 	toColumn: DIM_DATE.Date
 
 relationship 5bae1582-f363-e3dc-8c19-df5d6979a5d1
-	fromColumn: FACT_PROMOTION.DateSnapshotFictive
-	toColumn: DIM_DATE.Date
-
-relationship 7b8ef915-b7f8-70f3-4832-cc1c6cfcbfbe
-	fromColumn: FACT_RETRENCHMENT.DateSnapshotFictive
+	fromColumn: FACT_PROMOTION.DateDernierePromotionEstimee
 	toColumn: DIM_DATE.Date
 
 relationship 6618981f-45b4-eb7d-a710-44c9b7078849

@@ -43,12 +43,12 @@ table FACT_RETRENCHMENT
 
 		annotation SummarizationSetBy = Automatic
 
-	column DateSnapshotFictive
+	column DateReferenceScenario
 		dataType: dateTime
 		formatString: Long Date
 		lineageTag: 17455085-0f8c-4da0-8321-4ae2616d828c
 		summarizeBy: none
-		sourceColumn: DateSnapshotFictive
+		sourceColumn: DateReferenceScenario
 
 		annotation SummarizationSetBy = Automatic
 
@@ -128,14 +128,14 @@ table FACT_RETRENCHMENT
 				        }
 				    ),
 				
-				    DateFictiveAjoutee = Table.AddColumn(
+			    DateReferenceScenarioAjoutee = Table.AddColumn(
 				        ColonnesConservees,
-				        "DateSnapshotFictive",
+			        "DateReferenceScenario",
 				        each #date(2026, 1, 1),
 				        type date
 				    )
 				in
-				    DateFictiveAjoutee
+			    DateReferenceScenarioAjoutee
 
 	changedProperty = Name
 

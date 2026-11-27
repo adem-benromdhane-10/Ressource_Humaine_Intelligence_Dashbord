@@ -36,12 +36,12 @@ table FACT_PROMOTION
 
 		annotation SummarizationSetBy = Automatic
 
-	column DateSnapshotFictive
+	column DateDernierePromotionEstimee
 		dataType: dateTime
 		formatString: Long Date
 		lineageTag: 34b5d4b2-0572-4c5c-adc1-555029c3256a
 		summarizeBy: none
-		sourceColumn: DateSnapshotFictive
+		sourceColumn: DateDernierePromotionEstimee
 
 		annotation SummarizationSetBy = Automatic
 
@@ -94,14 +94,14 @@ table FACT_PROMOTION
 				        Int64.Type
 				    ),
 				
-				    DateFictiveAjoutee = Table.AddColumn(
+			    DateDernierePromotionEstimeeAjoutee = Table.AddColumn(
 				        EligibiliteAjoutee,
-				        "DateSnapshotFictive",
-				        each #date(2026, 1, 1),
+			        "DateDernierePromotionEstimee",
+			        each Date.AddYears(#date(2026, 1, 1), -[YearsSinceLastPromotion]),
 				        type date
 				    )
 				in
-				    DateFictiveAjoutee
+			    DateDernierePromotionEstimeeAjoutee
 
 	annotation PBI_NavigationStepName = Navigation
 

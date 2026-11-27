@@ -216,12 +216,12 @@ table FACT_EMPLOYEE
 
 		annotation SummarizationSetBy = Automatic
 
-	column DateSnapshotFictive
+	column DateEmbaucheEstimee
 		dataType: dateTime
 		formatString: Long Date
 		lineageTag: bfe4340f-f6f8-4547-9aaf-2c74ca55aa7b
 		summarizeBy: none
-		sourceColumn: DateSnapshotFictive
+		sourceColumn: DateEmbaucheEstimee
 
 		annotation SummarizationSetBy = Automatic
 
@@ -268,14 +268,14 @@ table FACT_EMPLOYEE
 				            "EmployeeCount", "StandardHours"
 				        }
 				    ),
-				    DateFictiveAjoutee = Table.AddColumn(
+			    DateEmbaucheEstimeeAjoutee = Table.AddColumn(
 				        ColonnesConservees,
-				        "DateSnapshotFictive",
-				        each #date(2026, 1, 1),
+			        "DateEmbaucheEstimee",
+			        each Date.AddYears(#date(2026, 1, 1), -[YearsAtCompany]),
 				        type date
 				    )
 				in
-				    DateFictiveAjoutee
+			    DateEmbaucheEstimeeAjoutee
 
 	annotation PBI_NavigationStepName = Navigation
 

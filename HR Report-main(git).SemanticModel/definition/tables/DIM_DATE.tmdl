@@ -59,41 +59,32 @@ table DIM_DATE
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Date fictive'
-		dataType: boolean
-		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: 573aaf00-00fe-4c74-816f-74fcbf774a05
-		summarizeBy: none
-		sourceColumn: Date fictive
-
-		annotation SummarizationSetBy = Automatic
-
 	partition DIM_DATE = m
 		mode: import
 		source =
 				let
-				    DateDebut = #date(2026, 1, 1),
+				    DateDebut = #date(1986, 1, 1),
 				    DateFin = #date(2026, 12, 31),
-				
+
 				    NombreDeJours = Duration.Days(DateFin - DateDebut) + 1,
-				
+
 				    ListeDates = List.Dates(
 				        DateDebut,
 				        NombreDeJours,
 				        #duration(1, 0, 0, 0)
 				    ),
-				
+
 				    TableDates = Table.FromList(
 				        ListeDates,
 				        Splitter.SplitByNothing(),
 				        {"Date"}
 				    ),
-				
+
 				    TypeDate = Table.TransformColumnTypes(
 				        TableDates,
 				        {{"Date", type date}}
 				    ),
-				
+
 				    CleDate = Table.AddColumn(
 				        TypeDate,
 				        "DateKey",
@@ -102,43 +93,37 @@ table DIM_DATE
 				            + Date.Day([Date]),
 				        Int64.Type
 				    ),
-				
+
 				    Annee = Table.AddColumn(
 				        CleDate,
 				        "Année",
 				        each Date.Year([Date]),
 				        Int64.Type
 				    ),
-				
+
 				    NumeroMois = Table.AddColumn(
 				        Annee,
 				        "Mois",
 				        each Date.Month([Date]),
 				        Int64.Type
 				    ),
-				
+
 				    NomMois = Table.AddColumn(
 				        NumeroMois,
 				        "Nom du mois",
 				        each Date.MonthName([Date], "fr-FR"),
 				        type text
 				    ),
-				
+
 				    Trimestre = Table.AddColumn(
 				        NomMois,
 				        "Trimestre",
 				        each "T" & Text.From(Date.QuarterOfYear([Date])),
 				        type text
-				    ),
-				
-				    DateFictiveSignalee = Table.AddColumn(
-				        Trimestre,
-				        "Date fictive",
-				        each true,
-				        type logical
 				    )
+
 				in
-				    DateFictiveSignalee
+				    Trimestre
 
 	annotation PBI_NavigationStepName = Navigation
 
