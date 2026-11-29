@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "c603de53cfdf68a4095e",
+  "position": {
+    "x": 821.11111111111109,
+    "y": 167.77777777777777,
+    "z": 21003,
+    "height": 204.44444444444443,
+    "width": 395.55555555555554,
+    "tabOrder": 20003
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FACT_EMPLOYEE"
+                    }
+                  },
+                  "Property": "PercentSalaryHike"
+                }
+              },
+              "queryRef": "Sum(FACT_EMPLOYEE.PercentSalaryHike)",
+              "nativeQueryRef": "PercentSalaryHike",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FACT_EMPLOYEE"
+                        }
+                      },
+                      "Property": "MonthlyIncome"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FACT_EMPLOYEE.MonthlyIncome)",
+              "nativeQueryRef": "Somme de MonthlyIncome"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

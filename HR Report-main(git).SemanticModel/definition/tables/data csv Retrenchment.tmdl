@@ -38,7 +38,7 @@ table 'data csv Retrenchment'
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\Asus\Desktop\EDUCATIOIN\Projet's\Data Analytics\ressource humaine_Dalila\data.csv Retrenchment.csv"),[Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents("C:\Users\Asus\Desktop\EDUCATIOIN\Projet's\Data Analytics\ressource humaine_Dalila\DATA\data.csv Retrenchment.csv"),[Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Emplyee name", type text}, {"Will be retrenched", Int64.Type}}),
 				    #"Colonne conditionnelle ajoutée" = Table.AddColumn(#"Type modifié", "retrenched", each if [Will be retrenched] = 0 then "non" else if [Will be retrenched] = 1 then "retrenched" else null, type text)

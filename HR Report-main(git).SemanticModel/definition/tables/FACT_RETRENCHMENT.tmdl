@@ -58,86 +58,84 @@ table FACT_RETRENCHMENT
 		mode: import
 		source =
 				let
-				    Source0 = #"HR Analytics Data",
+					    Source0 = #"HR Analytics Data",
 				
-				    Source = Table.TransformColumns(
-				        Source0,
-				        {
-				            {"JobRole", each if _ = null then null else Text.Trim(Text.From(_)), type text},
-				            {"level ", each if _ = null then null else Text.Trim(Text.From(_)), type text},
-				            {"Department", each if _ = null then null else Text.Trim(Text.From(_)), type text}
-				        }
-				    ),
+					    Source = Table.TransformColumns(
+					        Source0,
+					        {
+					            {"JobRole", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+					            {"level ", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+					            {"Department", each if _ = null then null else Text.Trim(Text.From(_)), type text}
+					        }
+					    ),
 				
-				    JointureEmploye = Table.NestedJoin(
-				        Source,
-				        {"EmployeeNumber"},
-				        #"HR employee data",
-				        {"EmployeeNumber"},
-				        "Employe",
-				        JoinKind.LeftOuter
-				    ),
+					    JointureEmploye = Table.NestedJoin(
+					        Source,
+					        {"EmployeeNumber"},
+					        #"HR employee data",
+					        {"EmployeeNumber"},
+					        "Employe",
+					        JoinKind.LeftOuter
+					    ),
 				
-				    NomEmployeDeveloppe = Table.ExpandTableColumn(
-				        JointureEmploye,
-				        "Employe",
-				        {"Emplyee name"},
-				        {"Emplyee name"}
-				    ),
+					    NomEmployeDeveloppe = Table.ExpandTableColumn(
+					        JointureEmploye,
+					        "Employe",
+					        {"Emplyee name"},
+					        {"Emplyee name"}
+					    ),
 				
-				    JointureRetrenchment = Table.NestedJoin(
-				        NomEmployeDeveloppe,
-				        {"Emplyee name"},
-				        #"data csv Retrenchment",
-				        {"Emplyee name"},
-				        "Retrenchment",
-				        JoinKind.LeftOuter
-				    ),
+					    JointureRetrenchment = Table.NestedJoin(
+					        NomEmployeDeveloppe,
+					        {"Emplyee name"},
+					        #"data csv Retrenchment",
+					        {"Emplyee name"},
+					        "Retrenchment",
+					        JoinKind.LeftOuter
+					    ),
 				
-				    IndicateursDeveloppes = Table.ExpandTableColumn(
-				        JointureRetrenchment,
-				        "Retrenchment",
-				        {"Will be retrenched", "retrenched"},
-				        {"Will be retrenched", "retrenched"}
-				    ),
+					    IndicateursDeveloppes = Table.ExpandTableColumn(
+					        JointureRetrenchment,
+					        "Retrenchment",
+					        {"Will be retrenched", "retrenched"},
+					        {"Will be retrenched", "retrenched"}
+					    ),
 				
-				    JointurePoste = Table.NestedJoin(
-				        IndicateursDeveloppes,
-				        {"JobRole", "level ", "Department"},
-				        #"DIM_JOB",
-				        {"JobRole", "JobLevel", "Department"},
-				        "Poste",
-				        JoinKind.LeftOuter
-				    ),
+					    JointurePoste = Table.NestedJoin(
+					        IndicateursDeveloppes,
+					        {"JobRole", "level ", "Department"},
+					        #"DIM_JOB",
+					        {"JobRole", "JobLevel", "Department"},
+					        "Poste",
+					        JoinKind.LeftOuter
+					    ),
 				
-				    PosteDeveloppe = Table.ExpandTableColumn(
-				        JointurePoste,
-				        "Poste",
-				        {"JobKey"},
-				        {"JobKey"}
-				    ),
+					    PosteDeveloppe = Table.ExpandTableColumn(
+					        JointurePoste,
+					        "Poste",
+					        {"JobKey"},
+					        {"JobKey"}
+					    ),
 				
-				    ColonnesConservees = Table.SelectColumns(
-				        PosteDeveloppe,
-				        {
-				            "EmployeeNumber",
-				            "JobKey",
-				            "Attrition",
-				            "Will be retrenched",
-				            "retrenched"
-				        }
-				    ),
+					    ColonnesConservees = Table.SelectColumns(
+					        PosteDeveloppe,
+					        {
+					            "EmployeeNumber",
+					            "JobKey",
+					            "Attrition",
+					            "Will be retrenched",
+					            "retrenched"
+					        }
+					    ),
 				
-			    DateReferenceScenarioAjoutee = Table.AddColumn(
-				        ColonnesConservees,
-			        "DateReferenceScenario",
-				        each #date(2026, 1, 1),
-				        type date
-				    )
-				in
-			    DateReferenceScenarioAjoutee
-
-	changedProperty = Name
+				    DateReferenceScenarioAjoutee = Table.AddColumn(
+					        ColonnesConservees,
+				        "DateReferenceScenario",
+					        each #date(2026, 1, 1),
+					        type date
+					    )
+					in
+				    DateReferenceScenarioAjoutee
 
 	annotation PBI_NavigationStepName = Navigation
 

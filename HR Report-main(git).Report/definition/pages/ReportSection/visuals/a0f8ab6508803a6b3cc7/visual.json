@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "a0f8ab6508803a6b3cc7",
   "position": {
-    "x": 585,
-    "y": 231.25,
+    "x": 584.88538132886686,
+    "y": 231.39600573448212,
     "z": 6000,
-    "height": 472.5,
-    "width": 247.5,
+    "height": 240.69835772380802,
+    "width": 327.90790762373848,
     "tabOrder": 2000
   },
   "visual": {
@@ -19,6 +19,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'rectangleRounded'"
+                }
+              }
+            },
+            "rectangleRoundedCurve": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
                 }
               }
             }

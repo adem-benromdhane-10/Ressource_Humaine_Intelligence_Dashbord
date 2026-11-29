@@ -13,7 +13,7 @@ table Table
 		dataType: int64
 		formatString: 0
 		lineageTag: d731b86d-b882-4760-aeff-6abe15cd3b62
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Min
 
 		annotation SummarizationSetBy = Automatic
@@ -22,7 +22,7 @@ table Table
 		dataType: int64
 		formatString: 0
 		lineageTag: 5fec5d73-7e22-4337-9dc5-c7e7782a70b4
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Max
 
 		annotation SummarizationSetBy = Automatic
@@ -31,10 +31,12 @@ table Table
 		mode: import
 		source =
 				let
-				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WKkstqlRIzskvLlbSUTIAYlOlWJ1oJZiIGRAbGoCF0hKLQBxDEAFRBNYLFQYpNAYqjAUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"type" = _t, Min = _t, Max = _t]),
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WKkstqlRIzskvTlXSUTIAYlOlWJ1oJZiIGRAbGoCF0hKLQBxDEAFRBNYLFQYpNAYqjAUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"type" = _t, Min = _t, Max = _t]),
 				    #"Type modifié" = Table.TransformColumnTypes(Source,{{"type", type text}, {"Min", Int64.Type}, {"Max", Int64.Type}})
 				in
 				    #"Type modifié"
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
 
