@@ -231,51 +231,51 @@ table FACT_EMPLOYEE
 		mode: import
 		source =
 				let
-				    Source0 = #"HR Analytics Data",
-				    Source = Table.TransformColumns(
-				        Source0,
-				        {
-				            {"JobRole", each if _ = null then null else Text.Trim(Text.From(_)), type text},
-				            {"level ", each if _ = null then null else Text.Trim(Text.From(_)), type text},
-				            {"Department", each if _ = null then null else Text.Trim(Text.From(_)), type text}
-				        }
-				    ),
-				    JointurePoste = Table.NestedJoin(
-				        Source,
-				        {"JobRole", "level ", "Department"},
-				        #"DIM_JOB",
-				        {"JobRole", "JobLevel", "Department"},
-				        "Poste",
-				        JoinKind.LeftOuter
-				    ),
-				    PosteDeveloppe = Table.ExpandTableColumn(
-				        JointurePoste,
-				        "Poste",
-				        {"JobKey"},
-				        {"JobKey"}
-				    ),
-				    ColonnesConservees = Table.SelectColumns(
-				        PosteDeveloppe,
-				        {
-				            "EmployeeNumber", "JobKey", "MonthlyIncome",
-				            "DailyRate", "HourlyRate", "MonthlyRate",
-				            "DistanceFromHome", "PercentSalaryHike", "PerformanceRating",
-				            "EnvironmentSatisfaction", "JobInvolvement", "JobSatisfaction",
-				            "RelationshipSatisfaction", "StockOptionLevel", "TotalWorkingYears",
-				            "TrainingTimesLastYear", "WorkLifeBalance", "YearsAtCompany",
-				            "YearsInCurrentRole", "YearsSinceLastPromotion",
-				            "YearsWithCurrManager", "NumCompaniesWorked",
-				            "EmployeeCount", "StandardHours"
-				        }
-				    ),
-			    DateEmbaucheEstimeeAjoutee = Table.AddColumn(
-				        ColonnesConservees,
-			        "DateEmbaucheEstimee",
-			        each Date.AddYears(#date(2026, 1, 1), -[YearsAtCompany]),
-				        type date
-				    )
-				in
-			    DateEmbaucheEstimeeAjoutee
+					    Source0 = #"HR Analytics Data",
+					    Source = Table.TransformColumns(
+					        Source0,
+					        {
+					            {"JobRole", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+					            {"level ", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+					            {"Department", each if _ = null then null else Text.Trim(Text.From(_)), type text}
+					        }
+					    ),
+					    JointurePoste = Table.NestedJoin(
+					        Source,
+					        {"JobRole", "level ", "Department"},
+					        #"DIM_JOB",
+					        {"JobRole", "JobLevel", "Department"},
+					        "Poste",
+					        JoinKind.LeftOuter
+					    ),
+					    PosteDeveloppe = Table.ExpandTableColumn(
+					        JointurePoste,
+					        "Poste",
+					        {"JobKey"},
+					        {"JobKey"}
+					    ),
+					    ColonnesConservees = Table.SelectColumns(
+					        PosteDeveloppe,
+					        {
+					            "EmployeeNumber", "JobKey", "MonthlyIncome",
+					            "DailyRate", "HourlyRate", "MonthlyRate",
+					            "DistanceFromHome", "PercentSalaryHike", "PerformanceRating",
+					            "EnvironmentSatisfaction", "JobInvolvement", "JobSatisfaction",
+					            "RelationshipSatisfaction", "StockOptionLevel", "TotalWorkingYears",
+					            "TrainingTimesLastYear", "WorkLifeBalance", "YearsAtCompany",
+					            "YearsInCurrentRole", "YearsSinceLastPromotion",
+					            "YearsWithCurrManager", "NumCompaniesWorked",
+					            "EmployeeCount", "StandardHours"
+					        }
+					    ),
+				    DateEmbaucheEstimeeAjoutee = Table.AddColumn(
+					        ColonnesConservees,
+				        "DateEmbaucheEstimee",
+				        each Date.AddYears(#date(2026, 1, 1), -[YearsAtCompany]),
+					        type date
+					    )
+					in
+				    DateEmbaucheEstimeeAjoutee
 
 	annotation PBI_NavigationStepName = Navigation
 

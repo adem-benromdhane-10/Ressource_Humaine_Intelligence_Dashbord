@@ -1,0 +1,8 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Table'[type],
+    "DimRows", COUNTROWS('DIM_EMPLOYEE'),
+    "FactRows", COUNTROWS('FACT_EMPLOYEE'),
+    "DistanceMeasure", [Distance],
+    "DimDistanceTypes", CONCATENATEX(VALUES('DIM_EMPLOYEE'[DistanceType]), 'DIM_EMPLOYEE'[DistanceType], ", ")
+)

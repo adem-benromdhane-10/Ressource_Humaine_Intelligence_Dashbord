@@ -48,3 +48,7 @@ relationship 53ff17ff-43f5-63a8-de9d-e731c4679510
 	fromColumn: 'data csv promomtion'.'Emplyee name'
 	toColumn: 'HR employee data'.'Emplyee name'
 
+relationship 8788117a-a784-6bea-76fe-b5c9393e3540
+	fromColumn: DIM_EMPLOYEE.DistanceType
+	toColumn: Table.type
+

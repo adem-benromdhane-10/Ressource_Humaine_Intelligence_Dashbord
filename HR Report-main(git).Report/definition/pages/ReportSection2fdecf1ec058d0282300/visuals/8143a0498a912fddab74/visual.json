@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "e15f2658c081670259d5",
+  "name": "8143a0498a912fddab74",
   "position": {
-    "x": 197.29688686408505,
-    "y": 103.99392558845862,
-    "z": 5000,
-    "height": 103.02201974183752,
-    "width": 172.99924069855734,
-    "tabOrder": 7000
+    "x": 640,
+    "y": 70,
+    "z": 15000,
+    "height": 101.11111111111111,
+    "width": 202.22222222222223,
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "all KPI's"
                     }
                   },
-                  "Property": "Total Employees"
+                  "Property": "Masse salariale mensuelle"
                 }
               },
-              "queryRef": "all KPI's.Total Employees",
-              "nativeQueryRef": "Total Employees"
+              "queryRef": "all KPI's.Masse salariale mensuelle",
+              "nativeQueryRef": "Masse salariale mensuelle"
             }
           ]
         }
@@ -42,7 +42,7 @@
                     "Entity": "all KPI's"
                   }
                 },
-                "Property": "Total Employees"
+                "Property": "Masse salariale mensuelle"
               }
             },
             "direction": "Descending"
@@ -87,6 +87,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -125,14 +132,26 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "30D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
                 }
               }
             }
@@ -145,7 +164,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total employees'"
+                  "Value": "'Masse salariale mensuelle'"
                 }
               }
             },
@@ -192,7 +211,21 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
                 }
               }
             }
@@ -245,14 +278,33 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "25D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
                 }
               }
             }
@@ -265,7 +317,68 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CenterRight'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "70L"
                 }
               }
             }

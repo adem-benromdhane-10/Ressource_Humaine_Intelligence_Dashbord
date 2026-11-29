@@ -83,7 +83,7 @@ table 'all KPI''s'
 		formatString: 0
 		lineageTag: eace441a-1e58-45f9-81f5-8dc458170ed4
 
-	measure distance =
+	measure Distance =
 			
 			VAR DistanceMin = SELECTEDVALUE('Table'[Min])
 			VAR DistanceMax = SELECTEDVALUE('Table'[Max])
@@ -95,7 +95,7 @@ table 'all KPI''s'
 			        [Total Employees],
 			        FILTER(
 			            ALL('FACT_EMPLOYEE'[DistanceFromHome]),
-			            'FACT_EMPLOYEE'[DistanceFromHome] > DistanceMin
+			            'FACT_EMPLOYEE'[DistanceFromHome] >= DistanceMin
 			                && 'FACT_EMPLOYEE'[DistanceFromHome] <= DistanceMax
 			        )
 			    )

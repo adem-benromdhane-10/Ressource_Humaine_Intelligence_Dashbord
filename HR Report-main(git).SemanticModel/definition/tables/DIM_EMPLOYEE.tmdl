@@ -68,11 +68,29 @@ table DIM_EMPLOYEE
 
 		annotation SummarizationSetBy = Automatic
 
+	column DistanceFromHome
+		dataType: int64
+		formatString: 0
+		lineageTag: 02f1e7ef-b6c3-4c2e-9418-fbc79fc4e1ba
+		summarizeBy: sum
+		sourceColumn: DistanceFromHome
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistanceType
+		dataType: string
+		lineageTag: db672f2f-1c51-4450-a16c-1e4fb612c334
+		summarizeBy: none
+		sourceColumn: DistanceType
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DIM_EMPLOYEE = m
 		mode: import
 		source =
 				let
 				    Source = #"HR Analytics Data",
+				
 				    JointureNom = Table.NestedJoin(
 				        Source,
 				        {"EmployeeNumber"},
@@ -81,12 +99,14 @@ table DIM_EMPLOYEE
 				        "Employee",
 				        JoinKind.LeftOuter
 				    ),
+				
 				    NomDeveloppe = Table.ExpandTableColumn(
 				        JointureNom,
 				        "Employee",
 				        {"Emplyee name"},
 				        {"EmployeeName"}
 				    ),
+				
 				    ColonnesConservees = Table.SelectColumns(
 				        NomDeveloppe,
 				        {
@@ -100,6 +120,7 @@ table DIM_EMPLOYEE
 				            "service"
 				        }
 				    ),
+				
 				    ColonnesRenommees = Table.RenameColumns(
 				        ColonnesConservees,
 				        {
@@ -108,12 +129,31 @@ table DIM_EMPLOYEE
 				            {"service", "Service"}
 				        }
 				    ),
+				
 				    UnEmployeParLigne = Table.Distinct(
 				        ColonnesRenommees,
 				        {"EmployeeNumber"}
-				    )
+				    ),
+				
+				    JointureFactEmployee = Table.NestedJoin(
+				        UnEmployeParLigne,
+				        {"EmployeeNumber"},
+				        FACT_EMPLOYEE,
+				        {"EmployeeNumber"},
+				        "FACT_EMPLOYEE",
+				        JoinKind.LeftOuter
+				    ),
+				
+				    DistanceDeveloppee = Table.ExpandTableColumn(JointureFactEmployee, "FACT_EMPLOYEE", {"DistanceFromHome"}, {"DistanceFromHome"}),
+				
+				        DistanceTypeAjoute = Table.AddColumn(DistanceDeveloppee, "DistanceType", each if [DistanceFromHome] >= 0 and [DistanceFromHome] <= 5 then "very close"
+				else if [DistanceFromHome] >= 6 and [DistanceFromHome] <= 10 then "close"
+				else if [DistanceFromHome] >= 11 and [DistanceFromHome] <= 15 then "far"
+				else if [DistanceFromHome] >= 16 and [DistanceFromHome] <= 30 then "very far"
+				else "Non classé")
+				
 				in
-				    UnEmployeParLigne
+				    DistanceTypeAjoute
 
 	annotation PBI_NavigationStepName = Navigation
 

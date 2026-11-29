@@ -51,57 +51,57 @@ table FACT_PROMOTION
 		mode: import
 		source =
 				let
-				    Source0 = #"HR Analytics Data",
+					    Source0 = #"HR Analytics Data",
 				
-				    Source = Table.TransformColumns(
-				        Source0,
-				        {
-				            {"JobRole", each if _ = null then null else Text.Trim(Text.From(_)), type text},
-				            {"level ", each if _ = null then null else Text.Trim(Text.From(_)), type text},
-				            {"Department", each if _ = null then null else Text.Trim(Text.From(_)), type text}
-				        }
-				    ),
+					    Source = Table.TransformColumns(
+					        Source0,
+					        {
+					            {"JobRole", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+					            {"level ", each if _ = null then null else Text.Trim(Text.From(_)), type text},
+					            {"Department", each if _ = null then null else Text.Trim(Text.From(_)), type text}
+					        }
+					    ),
 				
-				    JointurePoste = Table.NestedJoin(
-				        Source,
-				        {"JobRole", "level ", "Department"},
-				        #"DIM_JOB",
-				        {"JobRole", "JobLevel", "Department"},
-				        "Poste",
-				        JoinKind.LeftOuter
-				    ),
+					    JointurePoste = Table.NestedJoin(
+					        Source,
+					        {"JobRole", "level ", "Department"},
+					        #"DIM_JOB",
+					        {"JobRole", "JobLevel", "Department"},
+					        "Poste",
+					        JoinKind.LeftOuter
+					    ),
 				
-				    PosteDeveloppe = Table.ExpandTableColumn(
-				        JointurePoste,
-				        "Poste",
-				        {"JobKey"},
-				        {"JobKey"}
-				    ),
+					    PosteDeveloppe = Table.ExpandTableColumn(
+					        JointurePoste,
+					        "Poste",
+					        {"JobKey"},
+					        {"JobKey"}
+					    ),
 				
-				    ColonnesConservees = Table.SelectColumns(
-				        PosteDeveloppe,
-				        {
-				            "EmployeeNumber",
-				            "JobKey",
-				            "YearsSinceLastPromotion"
-				        }
-				    ),
+					    ColonnesConservees = Table.SelectColumns(
+					        PosteDeveloppe,
+					        {
+					            "EmployeeNumber",
+					            "JobKey",
+					            "YearsSinceLastPromotion"
+					        }
+					    ),
 				
-				    EligibiliteAjoutee = Table.AddColumn(
-				        ColonnesConservees,
-				        "PromotionEligible",
-				        each if [YearsSinceLastPromotion] >= 10 then 1 else 0,
-				        Int64.Type
-				    ),
+					    EligibiliteAjoutee = Table.AddColumn(
+					        ColonnesConservees,
+					        "PromotionEligible",
+					        each if [YearsSinceLastPromotion] >= 10 then 1 else 0,
+					        Int64.Type
+					    ),
 				
-			    DateDernierePromotionEstimeeAjoutee = Table.AddColumn(
-				        EligibiliteAjoutee,
-			        "DateDernierePromotionEstimee",
-			        each Date.AddYears(#date(2026, 1, 1), -[YearsSinceLastPromotion]),
-				        type date
-				    )
-				in
-			    DateDernierePromotionEstimeeAjoutee
+				    DateDernierePromotionEstimeeAjoutee = Table.AddColumn(
+					        EligibiliteAjoutee,
+				        "DateDernierePromotionEstimee",
+				        each Date.AddYears(#date(2026, 1, 1), -[YearsSinceLastPromotion]),
+					        type date
+					    )
+					in
+				    DateDernierePromotionEstimeeAjoutee
 
 	annotation PBI_NavigationStepName = Navigation
 

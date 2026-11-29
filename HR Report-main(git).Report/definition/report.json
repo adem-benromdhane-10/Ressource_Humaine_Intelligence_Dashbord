@@ -11,13 +11,13 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Accessible_City_park5269336588376097.json",
+      "name": "AccessibleNeutral",
       "reportVersionAtImport": {
         "visual": "2.9.0",
         "report": "3.3.0",
         "page": "2.3.1"
       },
-      "type": "RegisteredResources"
+      "type": "SharedResources"
     }
   },
   "objects": {
@@ -54,6 +54,11 @@
       "type": "SharedResources",
       "items": [
         {
+          "name": "AccessibleNeutral",
+          "path": "BuiltInThemes/AccessibleNeutral.json",
+          "type": "CustomTheme"
+        },
+        {
           "name": "CY26SU05",
           "path": "BaseThemes/CY26SU05.json",
           "type": "BaseTheme"
@@ -64,11 +69,6 @@
       "name": "RegisteredResources",
       "type": "RegisteredResources",
       "items": [
-        {
-          "name": "Accessible_City_park5269336588376097.json",
-          "path": "Accessible_City_park5269336588376097.json",
-          "type": "CustomTheme"
-        },
         {
           "name": "businessman8380616362539259.png",
           "path": "businessman8380616362539259.png",

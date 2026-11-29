@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "191b09db303b579c99d3",
   "position": {
-    "x": 610,
-    "y": 472.5,
+    "x": 151.16321982654611,
+    "y": 360.46613958637914,
     "z": 34000,
-    "height": 217.5,
-    "width": 203.75,
+    "height": 106.97704787724801,
+    "width": 423.25701551432911,
     "tabOrder": 33000
   },
   "visual": {
@@ -164,7 +164,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Due to promotion'"
+                  "Value": "'Not Due to promotion'"
                 }
               }
             },

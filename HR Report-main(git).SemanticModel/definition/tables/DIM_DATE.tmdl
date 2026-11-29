@@ -65,26 +65,26 @@ table DIM_DATE
 				let
 				    DateDebut = #date(1986, 1, 1),
 				    DateFin = #date(2026, 12, 31),
-
+				
 				    NombreDeJours = Duration.Days(DateFin - DateDebut) + 1,
-
+				
 				    ListeDates = List.Dates(
 				        DateDebut,
 				        NombreDeJours,
 				        #duration(1, 0, 0, 0)
 				    ),
-
+				
 				    TableDates = Table.FromList(
 				        ListeDates,
 				        Splitter.SplitByNothing(),
 				        {"Date"}
 				    ),
-
+				
 				    TypeDate = Table.TransformColumnTypes(
 				        TableDates,
 				        {{"Date", type date}}
 				    ),
-
+				
 				    CleDate = Table.AddColumn(
 				        TypeDate,
 				        "DateKey",
@@ -93,35 +93,35 @@ table DIM_DATE
 				            + Date.Day([Date]),
 				        Int64.Type
 				    ),
-
+				
 				    Annee = Table.AddColumn(
 				        CleDate,
 				        "Année",
 				        each Date.Year([Date]),
 				        Int64.Type
 				    ),
-
+				
 				    NumeroMois = Table.AddColumn(
 				        Annee,
 				        "Mois",
 				        each Date.Month([Date]),
 				        Int64.Type
 				    ),
-
+				
 				    NomMois = Table.AddColumn(
 				        NumeroMois,
 				        "Nom du mois",
 				        each Date.MonthName([Date], "fr-FR"),
 				        type text
 				    ),
-
+				
 				    Trimestre = Table.AddColumn(
 				        NomMois,
 				        "Trimestre",
 				        each "T" & Text.From(Date.QuarterOfYear([Date])),
 				        type text
 				    )
-
+				
 				in
 				    Trimestre
 
