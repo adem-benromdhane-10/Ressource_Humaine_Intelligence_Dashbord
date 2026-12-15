@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "191b09db303b579c99d3",
   "position": {
-    "x": 151.16321982654611,
+    "x": 159.30277781720628,
     "y": 360.46613958637914,
-    "z": 34000,
-    "height": 106.97704787724801,
-    "width": 423.25701551432911,
-    "tabOrder": 33000
+    "z": 32000,
+    "height": 98.837489886587832,
+    "width": 411.62907552767172,
+    "tabOrder": 32000
   },
   "visual": {
     "visualType": "card",
@@ -60,7 +60,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 0,
+                      "ColorId": 1,
                       "Percent": 0
                     }
                   }
@@ -147,9 +147,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#59a33a'"
                     }
                   }
                 }
@@ -194,7 +193,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 0,
+                      "ColorId": 1,
                       "Percent": 0
                     }
                   }

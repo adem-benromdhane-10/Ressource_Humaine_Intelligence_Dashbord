@@ -1,0 +1,86 @@
+{
+    "selected_model": "Random Forest",
+    "selection_basis": "Highest validation F1; validation precision breaks ties; test metrics are not used for selection.",
+    "selected_threshold": 0.66,
+    "features": [
+        "DailyRate",
+        "MonthlyIncome",
+        "HourlyRate",
+        "PerformanceRating",
+        "EnvironmentSatisfaction",
+        "JobSatisfaction",
+        "JobInvolvement",
+        "RelationshipSatisfaction",
+        "TotalWorkingYears",
+        "YearsSinceLastPromotion",
+        "NumCompaniesWorked",
+        "YearsInCurrentRole",
+        "JobLevel_numeric"
+    ],
+    "target_mapping": {
+        "No": 0,
+        "Yes": 1
+    },
+    "random_state": 42,
+    "validation_metrics": {
+        "Random Forest": {
+            "threshold": 0.66,
+            "f1": 0.4067796610169492,
+            "precision": 0.5714285714285714,
+            "recall": 0.3157894736842105
+        },
+        "Logistic Regression": {
+            "threshold": 0.55,
+            "f1": 0.4036697247706422,
+            "precision": 0.30985915492957744,
+            "recall": 0.5789473684210527
+        },
+        "Gradient Boosting": {
+            "threshold": 0.74,
+            "f1": 0.38461538461538464,
+            "precision": 0.7142857142857143,
+            "recall": 0.2631578947368421
+        }
+    },
+    "tuning_best_params": {
+        "Random Forest": {
+            "n_estimators": 700,
+            "min_samples_split": 10,
+            "min_samples_leaf": 6,
+            "max_features": 0.5,
+            "max_depth": 4,
+            "class_weight": "balanced"
+        },
+        "Logistic Regression": {
+            "classifier__class_weight": "balanced",
+            "classifier__C": 0.03
+        }
+    },
+    "test_metrics": {
+        "Random Forest": {
+            "Threshold": 0.66,
+            "Accuracy": 0.8095238095238095,
+            "Precision": 0.3333333333333333,
+            "Recall": 0.19148936170212766,
+            "F1-Score": 0.24324324324324326,
+            "ROC-AUC": 0.6967869756223619
+        },
+        "Logistic Regression": {
+            "Threshold": 0.55,
+            "Accuracy": 0.6530612244897959,
+            "Precision": 0.24299065420560748,
+            "Recall": 0.5531914893617021,
+            "F1-Score": 0.33766233766233766,
+            "ROC-AUC": 0.6990266172796968
+        },
+        "Gradient Boosting": {
+            "Threshold": 0.74,
+            "Accuracy": 0.8061224489795918,
+            "Precision": 0.2727272727272727,
+            "Recall": 0.1276595744680851,
+            "F1-Score": 0.17391304347826086,
+            "ROC-AUC": 0.6895512102678957
+        }
+    },
+    "warning": "Research prototype only; not validated for individual employment decisions."
+}

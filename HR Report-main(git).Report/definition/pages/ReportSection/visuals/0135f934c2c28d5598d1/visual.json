@@ -3,11 +3,11 @@
   "name": "0135f934c2c28d5598d1",
   "position": {
     "x": 158.13998381854054,
-    "y": 597.67611531418993,
-    "z": 3000,
-    "height": 102.32587188258505,
-    "width": 416.28025152233465,
-    "tabOrder": 21000
+    "y": 590.69935132219553,
+    "z": 4000,
+    "height": 91.8607258945934,
+    "width": 412.79186952633745,
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "card",
@@ -60,7 +60,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 0,
+                      "ColorId": 1,
                       "Percent": 0
                     }
                   }
@@ -135,7 +135,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 0,
+                      "ColorId": 1,
                       "Percent": 0
                     }
                   }
@@ -152,7 +152,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -160,6 +160,20 @@
               "expr": {
                 "Literal": {
                   "Value": "'On sevice'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -220,9 +234,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 4,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#59a33a'"
                     }
                   }
                 }

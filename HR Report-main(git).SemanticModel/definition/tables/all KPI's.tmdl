@@ -136,6 +136,45 @@ table 'all KPI''s'
 		formatString: 0
 		lineageTag: 14c92811-75a7-4548-b999-05a44f2a273d
 
+	measure 'Employé salaire maximum' = ```
+			
+			VAR EmployesAvecSalaire =
+			    ADDCOLUMNS(
+			        VALUES(FACT_EMPLOYEE[EmployeeNumber]),
+			        "@Salaire",
+			        CALCULATE(
+			            MAX(FACT_EMPLOYEE[MonthlyIncome])
+			        )
+			    )
+			
+			VAR TopEmploye =
+			    TOPN(
+			        1,
+			        EmployesAvecSalaire,
+			        [@Salaire], DESC,
+			        FACT_EMPLOYEE[EmployeeNumber], ASC
+			    )
+			
+			VAR IdTopEmploye =
+			    MAXX(
+			        TopEmploye,
+			        FACT_EMPLOYEE[EmployeeNumber]
+			    )
+			
+			RETURN
+			    IF(
+			        ISBLANK(IdTopEmploye),
+			        "Aucun employé",
+			        LOOKUPVALUE(
+			            DIM_EMPLOYEE[EmployeeName],
+			            DIM_EMPLOYEE[EmployeeNumber],
+			            IdTopEmploye
+			        )
+			    )
+			
+			```
+		lineageTag: b7251047-1001-46a0-a1da-973a378c7e40
+
 	column Column
 		isHidden
 		formatString: 0

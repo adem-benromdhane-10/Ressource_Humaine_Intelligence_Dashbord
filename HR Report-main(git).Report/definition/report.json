@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "AccessibleNeutral",
+      "name": "AccessibleCityPark",
       "reportVersionAtImport": {
         "visual": "2.9.0",
         "report": "3.3.0",
@@ -40,7 +40,7 @@
           "expanded": {
             "expr": {
               "Literal": {
-                "Value": "false"
+                "Value": "true"
               }
             }
           }
@@ -54,8 +54,8 @@
       "type": "SharedResources",
       "items": [
         {
-          "name": "AccessibleNeutral",
-          "path": "BuiltInThemes/AccessibleNeutral.json",
+          "name": "AccessibleCityPark",
+          "path": "BuiltInThemes/AccessibleCityPark.json",
           "type": "CustomTheme"
         },
         {
@@ -75,8 +75,23 @@
           "type": "Image"
         },
         {
+          "name": "down-right-arrow9923575724805953.png",
+          "path": "down-right-arrow9923575724805953.png",
+          "type": "Image"
+        },
+        {
+          "name": "employe35445778593914035.png",
+          "path": "employe35445778593914035.png",
+          "type": "Image"
+        },
+        {
           "name": "male-user39920264257095783.png",
           "path": "male-user39920264257095783.png",
+          "type": "Image"
+        },
+        {
+          "name": "payroll4057756010748578.png",
+          "path": "payroll4057756010748578.png",
           "type": "Image"
         },
         {
@@ -87,6 +102,16 @@
         {
           "name": "retrenchment37018401833298475.png",
           "path": "retrenchment37018401833298475.png",
+          "type": "Image"
+        },
+        {
+          "name": "save-money02618294065317217.png",
+          "path": "save-money02618294065317217.png",
+          "type": "Image"
+        },
+        {
+          "name": "savings2043165528040981.png",
+          "path": "savings2043165528040981.png",
           "type": "Image"
         },
         {

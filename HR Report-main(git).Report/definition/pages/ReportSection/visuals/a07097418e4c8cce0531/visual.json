@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "a07097418e4c8cce0531",
   "position": {
-    "x": 515,
-    "y": 170,
+    "x": 530.23406339157714,
+    "y": 168.6051298065322,
     "z": 12000,
-    "height": 36.25,
-    "width": 80,
-    "tabOrder": 5000
+    "height": 36.04661395863792,
+    "width": 80.232785907936,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "card",
@@ -59,8 +59,9 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#139769'"
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
                     }
                   }
                 }

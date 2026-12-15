@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "83e336dfb6db80ea0ee5",
   "position": {
-    "x": 452.32686548097257,
-    "y": 526.74568139557994,
-    "z": 28000,
-    "height": 43.023377950632351,
-    "width": 89.535137897261919,
-    "tabOrder": 24000
+    "x": 168.57142857142858,
+    "y": 538.57142857142856,
+    "z": 27000,
+    "height": 42.857142857142861,
+    "width": 90,
+    "tabOrder": 23000
   },
   "visual": {
     "visualType": "card",
@@ -59,8 +59,9 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#139769'"
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
                     }
                   }
                 }
@@ -153,5 +154,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "19c1eb33923756bf4b5d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "all KPI's"
+              }
+            },
+            "Property": "%retrenchement"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

@@ -7,7 +7,7 @@
     "z": 8000,
     "height": 102.91629675538954,
     "width": 340.30988793782143,
-    "tabOrder": 6000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
@@ -60,7 +60,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 4,
+                      "ColorId": 1,
                       "Percent": 0
                     }
                   }
@@ -214,7 +214,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 4,
+                      "ColorId": 1,
                       "Percent": 0
                     }
                   }
@@ -314,7 +314,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 3,
+                      "ColorId": 1,
                       "Percent": 0
                     }
                   }
