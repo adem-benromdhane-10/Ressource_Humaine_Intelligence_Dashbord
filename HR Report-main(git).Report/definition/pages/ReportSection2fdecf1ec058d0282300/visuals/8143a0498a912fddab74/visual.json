@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "8143a0498a912fddab74",
   "position": {
-    "x": 640,
-    "y": 70,
-    "z": 15000,
-    "height": 101.11111111111111,
-    "width": 202.22222222222223,
-    "tabOrder": 14000
+    "x": 730.56371536434222,
+    "y": 84.026497613790156,
+    "z": 10000,
+    "height": 80.5253935465489,
+    "width": 274.25315193389844,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "card",
@@ -139,7 +139,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "30D"
+                  "Value": "0D"
                 }
               }
             },
@@ -148,7 +148,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 1,
+                      "ColorId": 3,
                       "Percent": 0
                     }
                   }
@@ -292,7 +292,7 @@
             "width": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "1D"
                 }
               }
             },
@@ -387,5 +387,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "77c2ad58e58a1defe6ad",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "all KPI's"
+              }
+            },
+            "Property": "Masse salariale mensuelle"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

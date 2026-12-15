@@ -7,7 +7,7 @@
     "z": 9000,
     "height": 102.91629675538954,
     "width": 341.68210522789326,
-    "tabOrder": 7000
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "card",
@@ -301,7 +301,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 0,
+                      "ColorId": 1,
                       "Percent": 0
                     }
                   }

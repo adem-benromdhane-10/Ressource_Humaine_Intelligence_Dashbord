@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "bdfa18ca52b0d8035e45",
   "position": {
-    "x": 158.13998381854054,
-    "y": 484.88509744361329,
+    "x": 156.97718981987481,
+    "y": 491.86186143560769,
     "z": 17000,
-    "height": 106.97704787724801,
-    "width": 416.28025152233465,
-    "tabOrder": 12000
+    "height": 90.697931895927667,
+    "width": 413.95466352500318,
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "card",
@@ -60,7 +60,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 0,
+                      "ColorId": 1,
                       "Percent": 0
                     }
                   }
@@ -142,7 +142,7 @@
                 "color": {
                   "expr": {
                     "ThemeDataColor": {
-                      "ColorId": 0,
+                      "ColorId": 1,
                       "Percent": 0
                     }
                   }
@@ -159,7 +159,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -167,6 +167,20 @@
               "expr": {
                 "Literal": {
                   "Value": "'retreachment'"
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
                 }
               }
             }
@@ -227,9 +241,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 4,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#59a33a'"
                     }
                   }
                 }

@@ -1,0 +1,36 @@
+﻿
+EVALUATE
+
+SELECTCOLUMNS(
+    ADDCOLUMNS(
+        FACT_EMPLOYEE,
+
+        "JobLevel_ML",
+            RELATED(DIM_JOB[JobLevel]),
+
+        "Attrition_ML",
+            LOOKUPVALUE(
+                FACT_RETRENCHMENT[Attrition],
+                FACT_RETRENCHMENT[EmployeeNumber],
+                FACT_EMPLOYEE[EmployeeNumber]
+            )
+    ),
+
+    "EmployeeNumber", FACT_EMPLOYEE[EmployeeNumber],
+    "DailyRate", FACT_EMPLOYEE[DailyRate],
+    "MonthlyIncome", FACT_EMPLOYEE[MonthlyIncome],
+    "HourlyRate", FACT_EMPLOYEE[HourlyRate],
+    "PerformanceRating", FACT_EMPLOYEE[PerformanceRating],
+    "EnvironmentSatisfaction", FACT_EMPLOYEE[EnvironmentSatisfaction],
+    "JobSatisfaction", FACT_EMPLOYEE[JobSatisfaction],
+    "JobInvolvement", FACT_EMPLOYEE[JobInvolvement],
+    "RelationshipSatisfaction", FACT_EMPLOYEE[RelationshipSatisfaction],
+    "TotalWorkingYears", FACT_EMPLOYEE[TotalWorkingYears],
+    "YearsSinceLastPromotion", FACT_EMPLOYEE[YearsSinceLastPromotion],
+    "NumCompaniesWorked", FACT_EMPLOYEE[NumCompaniesWorked],
+    "YearsInCurrentRole", FACT_EMPLOYEE[YearsInCurrentRole],
+    "JobLevel", [JobLevel_ML],
+    "Attrition", [Attrition_ML]
+)
+
+ORDER BY [EmployeeNumber]
