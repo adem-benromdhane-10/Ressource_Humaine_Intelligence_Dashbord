@@ -1,15 +1,19 @@
 import { useApi, nf, pct } from "../api.js";
+import { useFilters } from "../filters.jsx";
 import Kpi from "../components/Kpi.jsx";
 import Card from "../components/Card.jsx";
 import Status from "../components/Status.jsx";
+import FilterBar from "../components/FilterBar.jsx";
 import { Columns, Donut } from "../components/charts.jsx";
 
 export default function Home() {
-  const { data: k, error, loading } = useApi("/api/dashboard/kpis");
+  const { filters, toggle, withFilters } = useFilters();
+  const { data: k, error, loading } = useApi(withFilters("/api/dashboard/kpis"));
   return (
     <>
       <h1>Home</h1>
-      <Status loading={loading} error={error} />
+      <FilterBar />
+      <Status loading={loading && !k} error={error} />
       {k && (
         <div className="kpis">
           <Kpi label="Total employees" value={nf.format(k.total_employees)} />
@@ -22,15 +26,17 @@ export default function Home() {
         </div>
       )}
       <div className="grid">
-        <Card title="Distance from office" path="/api/dashboard/distance">{(d) => <Donut data={d} />}</Card>
+        <Card title="Distance from office" path="/api/dashboard/distance">
+          {(d) => <Donut data={d} selected={filters.distance_type} onSelect={(l) => toggle("distance_type", l)} />}
+        </Card>
         <Card title="Total Employees by JobLevel" path="/api/dashboard/job-level">
-          {(d) => <Columns data={d} name="Employés" />}
+          {(d) => <Columns data={d} name="Employés" selected={filters.job_level} onSelect={(l) => toggle("job_level", l)} />}
         </Card>
         <Card title="Total Employees by Service (ancienneté)" path="/api/dashboard/service" wide>
           {(d) => <Columns data={d} name="Employés" />}
         </Card>
         <Card title="Employés par tranche d'âge" path="/api/dashboard/age-groups">
-          {(d) => <Columns data={d} name="Employés" />}
+          {(d) => <Columns data={d} name="Employés" selected={filters.age_group} onSelect={(l) => toggle("age_group", l)} />}
         </Card>
       </div>
     </>

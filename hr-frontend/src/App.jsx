@@ -1,5 +1,6 @@
 import { NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { ROLE_LABELS, useAuth } from "./auth.jsx";
+import { FiltersProvider } from "./filters.jsx";
 import RequireAuth from "./components/RequireAuth.jsx";
 import Home from "./pages/Home.jsx";
 import Detailed from "./pages/Detailed.jsx";
@@ -30,6 +31,7 @@ export default function App() {
   }
 
   return (
+    <FiltersProvider>
     <div className="layout">
       <aside className="sidebar">
         <div className="brand">HR Intelligence</div>
@@ -57,5 +59,6 @@ export default function App() {
         </Routes>
       </main>
     </div>
+    </FiltersProvider>
   );
 }
