@@ -1,0 +1,51 @@
+{
+  "model": "Logistic Regression",
+  "threshold": 0.64,
+  "accuracy": 0.8605442176870748,
+  "precision": 0.5625,
+  "recall": 0.574468085106383,
+  "f1": 0.5684210526315789,
+  "roc_auc": 0.7975708502024291,
+  "features": [
+    "OverTime",
+    "StockOptionLevel",
+    "JobSatisfaction",
+    "EnvironmentSatisfaction",
+    "NumCompaniesWorked",
+    "BusinessTravel",
+    "YearsSinceLastPromotion",
+    "JobRole",
+    "MonthlyIncome",
+    "TotalWorkingYears",
+    "YearsInCurrentRole",
+    "YearsAtCompany",
+    "YearsWithCurrManager",
+    "JobInvolvement",
+    "JobLevel",
+    "WorkLifeBalance",
+    "DistanceFromHome"
+  ],
+  "numeric": [
+    "StockOptionLevel",
+    "JobSatisfaction",
+    "EnvironmentSatisfaction",
+    "NumCompaniesWorked",
+    "YearsSinceLastPromotion",
+    "MonthlyIncome",
+    "TotalWorkingYears",
+    "YearsInCurrentRole",
+    "YearsAtCompany",
+    "YearsWithCurrManager",
+    "JobInvolvement",
+    "JobLevel",
+    "WorkLifeBalance",
+    "DistanceFromHome"
+  ],
+  "categorical": [
+    "OverTime",
+    "BusinessTravel",
+    "JobRole"
+  ],
+  "sklearn_version": "1.9.0",
+  "n_employees": 1470
+}
