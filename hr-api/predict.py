@@ -13,15 +13,16 @@ from typing import Literal
 
 import joblib
 import pandas as pd
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
+from auth import get_current_user
 from config import MODEL_DIR
 
 MODEL_PATH = MODEL_DIR / "attrition_model_full.joblib"
 META_PATH = MODEL_DIR / "model_metadata_full.json"
 
-router = APIRouter(prefix="/api", tags=["Prédiction"])
+router = APIRouter(prefix="/api", tags=["Prédiction"], dependencies=[Depends(get_current_user)])
 
 
 class AttritionRequestV2(BaseModel):

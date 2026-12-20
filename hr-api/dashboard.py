@@ -2,11 +2,13 @@
 Routes du dashboard web : reproduisent les indicateurs et graphiques du rapport Power BI
 (pages Home, Detailed et indemnité), avec les mêmes définitions que les mesures DAX.
 """
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
 
+from auth import get_current_user, require_roles
 from data import load_employees
 
-router = APIRouter(prefix="/api/dashboard", tags=["Dashboard"])
+# Toutes les routes du dashboard exigent une connexion
+router = APIRouter(prefix="/api/dashboard", tags=["Dashboard"], dependencies=[Depends(get_current_user)])
 
 DISTANCE_ORDER = ["very close", "close", "far", "very far"]
 
@@ -19,8 +21,8 @@ def _sum_income_by(column: str, numeric_sort: bool = False):
 
 
 @router.get("/kpis")
-def kpis():
-    """Les 19 mesures du tableau 'all KPI's' de Power BI."""
+def kpis(user: dict = Depends(get_current_user)):
+    """Les 19 mesures du tableau 'all KPI's' de Power BI. Le nom du top salaire est réservé admin/hr."""
     df = load_employees()
     total = len(df)
     male = int((df["Gender"] == "Male").sum())
@@ -42,7 +44,7 @@ def kpis():
         "average_salary": round(float(df["MonthlyIncome"].mean()), 2),
         "max_salary": int(df["MonthlyIncome"].max()),
         "payroll_monthly": int(df["MonthlyIncome"].sum()),
-        "top_salary_employee": str(top["EmployeeName"]),
+        "top_salary_employee": str(top["EmployeeName"]) if user["role"] in ("admin", "hr") else None,
     }
 
 
@@ -101,7 +103,7 @@ def salary_vs_hike():
     return [{"hike": int(h), "income": int(i)} for h, i in zip(df["PercentSalaryHike"], df["MonthlyIncome"])]
 
 
-@router.get("/employees")
+@router.get("/employees", dependencies=[Depends(require_roles("admin", "hr"))])
 def employees(
     search: str = Query("", description="Filtre sur le nom"),
     only: str = Query("all", pattern="^(all|promotion|retrenched)$"),
@@ -109,7 +111,7 @@ def employees(
     offset: int = Query(0, ge=0),
 ):
     """Page 'indemnité' : masse salariale, promotion et licenciement prévu par employé.
-    ATTENTION : contient des noms. À protéger par l'authentification (étape suivante)."""
+    Contient des noms : réservé aux rôles admin et hr."""
     df = load_employees()
     if search:
         df = df[df["EmployeeName"].str.contains(search, case=False, na=False)]

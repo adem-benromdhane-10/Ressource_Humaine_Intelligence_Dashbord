@@ -8,6 +8,7 @@ Documentation interactive : http://127.0.0.1:8000/docs
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+import auth
 import dashboard
 import predict
 from config import ALLOWED_ORIGINS
@@ -26,6 +27,7 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization"],
 )
 
+app.include_router(auth.router)
 app.include_router(dashboard.router)
 app.include_router(predict.router)
 
