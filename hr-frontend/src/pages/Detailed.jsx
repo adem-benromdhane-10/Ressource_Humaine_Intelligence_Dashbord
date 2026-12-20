@@ -15,7 +15,7 @@ export default function Detailed() {
           <Kpi label="Masse salariale mensuelle" value={nf.format(k.payroll_monthly)} />
           <Kpi label="Salaire moyen" value={nf.format(k.average_salary)} />
           <Kpi label="Salaire maximal" value={nf.format(k.max_salary)} />
-          <Kpi label="Top salary" value={k.top_salary_employee} />
+          {k.top_salary_employee && <Kpi label="Top salary" value={k.top_salary_employee} />}
         </div>
       )}
       <div className="grid">

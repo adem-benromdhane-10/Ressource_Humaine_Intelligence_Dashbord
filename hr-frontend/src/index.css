@@ -50,3 +50,18 @@ label input, label select { color: var(--text); }
 .gauge { position: relative; height: 14px; background: var(--border); border-radius: 8px; margin: 10px 0 14px; overflow: visible; }
 .gauge-fill { height: 100%; background: var(--green-2); border-radius: 8px; }
 .gauge-threshold { position: absolute; top: -4px; width: 3px; height: 22px; background: var(--gold); }
+
+.sidebar { display: flex; flex-direction: column; }
+.sidebar nav { flex: 1; }
+.userbox { border-top: 1px solid rgba(255,255,255,.2); padding-top: 14px; }
+.user-name { font-weight: 600; }
+.user-role { font-size: .8rem; opacity: .8; margin-bottom: 10px; }
+.userbox button { width: 100%; background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+.userbox button:hover { background: rgba(255,255,255,.12); }
+.login-page { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: var(--green); }
+.login-card { width: 100%; max-width: 380px; background: var(--card); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.login-card .brand { margin: 0; }
+.login-card h1 { margin: 0; }
+.login-card input { width: 100%; color: var(--text); }
+.login-card button.primary { margin-top: 4px; }
+.small { font-size: .8rem; margin: 0; }
