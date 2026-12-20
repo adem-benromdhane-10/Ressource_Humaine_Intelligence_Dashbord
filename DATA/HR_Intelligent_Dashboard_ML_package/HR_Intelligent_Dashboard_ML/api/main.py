@@ -136,8 +136,6 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization"],
 )
 
-from api.v2 import router as v2_router  # route /predict-v2 (modèle v2)
-app.include_router(v2_router)
 
 @app.get("/", tags=["General"])
 def root():
